@@ -52,9 +52,15 @@ function getEffectiveWeekend(countryCode: string, includeSaturdays: boolean): Se
 }
 
 function createHolidays(countryCode: string, locale?: Locale): Holidays {
-  return locale
+  const holidays = locale
     ? new Holidays(countryCode.toUpperCase(), { languages: [locale] })
     : new Holidays(countryCode.toUpperCase());
+  // By default date-holidays evaluates dates in the country's own time zone,
+  // so local midnight in Madrid or UTC would be read as the previous day in
+  // e.g. New York. We work with calendar dates, so treat every date as local
+  // (documented behaviour of setTimezone(undefined)).
+  holidays.setTimezone(undefined as unknown as string);
+  return holidays;
 }
 
 /**
@@ -252,17 +258,18 @@ export interface MonthlyBusinessDays {
 
 /**
  * Count business days per month: weekdays outside the country's weekend,
- * minus public holidays (including observed/substitute days) that fall on
- * a working day. Uses the same rules as the calculator.
+ * minus public holidays (including observed/substitute days and every day of
+ * multi-day holidays) that fall on a working day. Uses the same holiday check
+ * as the calculator.
  */
 export function getMonthlyBusinessDays(
   countryCode: string,
   year: number
 ): MonthlyBusinessDays[] {
   const weekend = new Set(getWeekendDays(countryCode));
-  const holidayDates = new Set(
-    getHolidaysForYear(countryCode, year).map((h) => h.date)
-  );
+  // Same holiday check as the calculator, so multi-day holidays
+  // (e.g. Eid spanning several days) are counted consistently.
+  const holidays = createHolidays(countryCode);
 
   const months: MonthlyBusinessDays[] = Array.from({ length: 12 }, (_, month) => ({
     month,
@@ -273,7 +280,7 @@ export function getMonthlyBusinessDays(
   for (let d = new Date(year, 0, 1); d.getFullYear() === year; d = addDays(d, 1)) {
     if (weekend.has(d.getDay())) continue;
     const entry = months[d.getMonth()];
-    if (holidayDates.has(format(d, "yyyy-MM-dd"))) {
+    if (getHolidayName(d, holidays)) {
       entry.weekdayHolidays++;
     } else {
       entry.businessDays++;

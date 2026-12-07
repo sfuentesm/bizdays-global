@@ -44,8 +44,9 @@ describe("calculateEndDate", () => {
     // 10 business days from Mon Jan 6:
     // Jan 7,8,9,10 (4 biz days), skip 11-12,
     // Jan 13,14,15,16,17 (5 biz days = 9 total), skip 18-19,
-    // Jan 20 = 10th biz day
-    expect(result.endDate.getDate()).toBe(20);
+    // Jan 20 = Martin Luther King Jr. Day (federal holiday) → skip,
+    // Jan 21 = 10th biz day
+    expect(result.endDate.getDate()).toBe(21);
   });
 
   // ── Weekend skipping ──
@@ -176,10 +177,10 @@ describe("calculateEndDate", () => {
       countryCode: "GB",
       includeSaturdays: false,
     });
-    // Dec 25 (Christmas) = holiday → skip
-    // Library skips holidays, the exact landing depends on date-holidays data
-    expect(result.endDate.getDate()).toBe(29);
-    expect(result.skippedHolidays.length).toBeGreaterThanOrEqual(1);
+    // Dec 25 (Christmas) and Dec 26 (Boxing Day) skipped, Dec 27–28 weekend,
+    // Dec 29 = 1st, Dec 30 = 2nd business day
+    expect(result.endDate.getDate()).toBe(30);
+    expect(result.skippedHolidays.map((h) => h.date.getDate())).toEqual([25, 26]);
   });
 });
 
