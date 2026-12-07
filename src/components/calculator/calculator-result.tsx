@@ -39,7 +39,7 @@ function CalculatorResultDisplay({
             {dict.endDate}
           </p>
           <p className="text-3xl font-bold text-primary-700">
-            {format(result.endDate, "MMMM d, yyyy", { locale: dateLocale })}
+            {format(result.endDate, lang === "es" ? "d 'de' MMMM 'de' yyyy" : "MMMM d, yyyy", { locale: dateLocale })}
           </p>
           <p className="text-sm text-grey-500 mt-1">
             {format(result.endDate, "EEEE", { locale: dateLocale })}
