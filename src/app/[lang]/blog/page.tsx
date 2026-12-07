@@ -9,6 +9,8 @@ import { isValidLocale, getDictionary } from "@/lib/i18n";
 import { getAllPosts } from "@/lib/blog";
 import type { Locale } from "@/types";
 import { AdSenseScript } from "@/components/ads/adsense-script";
+import { readingMinutes } from "@/lib/article-html";
+import { formatIsoDateLong } from "@/lib/date-format";
 import { breadcrumbJsonLd, buildPageMetadata, homeCrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 
@@ -55,7 +57,7 @@ export default async function BlogPage({
   const dict = getDictionary(locale);
   const posts = getAllPosts();
 
-  const heading = locale === "es" ? "Blog" : "Blog";
+  const heading = "Blog";
   const subtitle =
     locale === "es"
       ? "Guías, recursos y consejos para la planificación de días laborables y festivos internacionales."
@@ -78,9 +80,9 @@ export default async function BlogPage({
           </p>
           <div className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
             {[
-              locale === "es" ? "Guías largas y útiles" : "Long-form practical guides",
-              locale === "es" ? "Ejemplos copiables" : "Copyable examples",
-              locale === "es" ? "Enlaces internos visibles" : "Visible internal links",
+              locale === "es" ? "Ejemplos calculados con la herramienta" : "Examples computed with the tool",
+              locale === "es" ? "Fórmulas de Excel y Google Sheets" : "Excel and Google Sheets formulas",
+              locale === "es" ? "Fuentes oficiales citadas" : "Official sources cited",
             ].map((item) => (
               <div
                 key={item}
@@ -109,14 +111,15 @@ export default async function BlogPage({
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-3 w-3" />
-                  {new Date(post.publishedAt).toLocaleDateString(
-                    locale === "es" ? "es-ES" : "en-US",
-                    { year: "numeric", month: "long", day: "numeric" }
-                  )}
+                  {post.updatedAt !== post.publishedAt
+                    ? `${locale === "es" ? "Actualizado el" : "Updated"} ${formatIsoDateLong(post.updatedAt, locale)}`
+                    : formatIsoDateLong(post.publishedAt, locale)}
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3 w-3" />
-                  {post.readingTime[locale]}
+                  {locale === "es"
+                    ? `${readingMinutes(post.body[locale])} min de lectura`
+                    : `${readingMinutes(post.body[locale])} min read`}
                 </span>
               </div>
 

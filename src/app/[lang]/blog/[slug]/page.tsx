@@ -5,9 +5,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, Clock, Tag, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock, RefreshCw, Tag, User } from "lucide-react";
 import { isValidLocale } from "@/lib/i18n";
-import { getPostBySlug, getAllPostSlugs } from "@/lib/blog";
+import { getPostBySlug, getAllPostSlugs, getRelatedPosts } from "@/lib/blog";
+import { prepareArticleHtml, readingMinutes } from "@/lib/article-html";
+import { formatIsoDateLong } from "@/lib/date-format";
 import { locales } from "@/lib/i18n";
 import type { Locale } from "@/types";
 import { AdSenseScript } from "@/components/ads/adsense-script";
@@ -73,6 +75,11 @@ export default async function BlogArticlePage({
   if (!post) notFound();
 
   const locale = lang as Locale;
+  const isEs = locale === "es";
+  const { html, headings } = prepareArticleHtml(post.body[locale]);
+  const minutes = readingMinutes(html);
+  const related = getRelatedPosts(post);
+  const wasUpdated = post.updatedAt !== post.publishedAt;
 
   const articleUrl = absoluteUrl(`/${locale}/blog/${post.slug}`);
   const articleJsonLd = {
@@ -134,62 +141,123 @@ export default async function BlogArticlePage({
           </h1>
 
           {/* Meta row */}
-          <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-primary-300">
-            <span className="inline-flex items-center gap-1.5">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-primary-200">
+            <Link
+              href={`/${locale}/about`}
+              className="inline-flex items-center gap-1.5 font-medium text-white hover:underline"
+            >
               <User className="h-4 w-4" />
               {post.author}
-            </span>
+            </Link>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4" />
-              {new Date(post.publishedAt).toLocaleDateString(
-                locale === "es" ? "es-ES" : "en-US",
-                { year: "numeric", month: "long", day: "numeric" }
-              )}
+              <span>
+                {isEs ? "Publicado el " : "Published "}
+                <time dateTime={post.publishedAt}>{formatIsoDateLong(post.publishedAt, locale)}</time>
+              </span>
             </span>
+            {wasUpdated && (
+              <span className="inline-flex items-center gap-1.5">
+                <RefreshCw className="h-4 w-4" />
+                <span>
+                  {isEs ? "Actualizado el " : "Updated "}
+                  <time dateTime={post.updatedAt}>{formatIsoDateLong(post.updatedAt, locale)}</time>
+                </span>
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-4 w-4" />
-              {post.readingTime[locale]}
+              {isEs ? `${minutes} min de lectura` : `${minutes} min read`}
             </span>
           </div>
         </div>
       </section>
 
       {/* Article body */}
-      <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-        <div className="mb-8 rounded-3xl border border-grey-100 bg-gradient-to-br from-white to-grey-50 p-6 shadow-sm sm:p-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-600">
-            {post.category[locale]}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-grey-900 sm:text-3xl">
-            {post.title[locale]}
-          </h2>
-          <p className="mt-3 max-w-3xl text-base leading-8 text-grey-600 sm:text-lg">
-            {post.description[locale]}
-          </p>
-        </div>
+      <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+        {headings.length >= 3 && (
+          <nav
+            aria-label={isEs ? "Índice del artículo" : "Table of contents"}
+            className="mb-10 rounded-2xl border border-grey-200 bg-grey-50 px-5 py-4 sm:px-6"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-grey-500">
+              {isEs ? "En este artículo" : "In this article"}
+            </p>
+            <ol className="mt-3 grid gap-1.5 text-[15px] leading-6 sm:grid-cols-2 sm:gap-x-6">
+              {headings.map((heading) => (
+                <li key={heading.id}>
+                  <a
+                    href={`#${heading.id}`}
+                    className="text-grey-700 underline-offset-4 hover:text-primary-700 hover:underline"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
 
-        <div
-          className="prose prose-grey max-w-none
-            prose-lg prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-grey-900
-            prose-h2:mt-12 prose-h2:mb-5 prose-h2:text-2xl prose-h2:scroll-mt-24
-            prose-h3:mt-9 prose-h3:mb-3 prose-h3:text-lg prose-h3:scroll-mt-24
-            prose-p:mt-0 prose-p:mb-6 prose-p:text-[17px] prose-p:leading-8 prose-p:text-grey-700 prose-p:text-justify
-            prose-ul:my-6 prose-ol:my-6 prose-li:my-2 prose-li:text-[17px] prose-li:leading-8 prose-li:text-grey-700
-            prose-strong:text-grey-800
-            prose-pre:my-6 prose-pre:overflow-x-auto prose-pre:rounded-2xl prose-pre:bg-grey-950 prose-pre:p-4 prose-pre:text-grey-100
-            prose-code:rounded prose-code:bg-grey-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.9em]
-            prose-blockquote:border-l-4 prose-blockquote:border-primary-200 prose-blockquote:bg-primary-50 prose-blockquote:px-5 prose-blockquote:py-4 prose-blockquote:italic prose-blockquote:text-grey-700
-            [&_a]:text-primary-600 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary-700
-            [&_.related-links]:my-8 [&_.related-links]:rounded-2xl [&_.related-links]:border [&_.related-links]:border-grey-100 [&_.related-links]:bg-grey-50 [&_.related-links]:px-5 [&_.related-links]:py-4
-            [&_.related-links_p]:my-0 [&_.related-links_strong]:text-grey-900"
-          dangerouslySetInnerHTML={{ __html: post.body[locale] }}
-        />
+        <div className="article-body" dangerouslySetInnerHTML={{ __html: html }} />
+
+        {/* Author */}
+        <aside className="mt-14 flex gap-4 rounded-2xl border border-grey-200 p-5 sm:p-6">
+          <div
+            aria-hidden="true"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-100 text-base font-bold text-primary-800"
+          >
+            SF
+          </div>
+          <div className="text-sm leading-6 text-grey-600">
+            <p className="font-semibold text-grey-900">
+              {isEs ? "Escrito por " : "Written by "}
+              {post.author}
+            </p>
+            <p className="mt-1">
+              {isEs
+                ? "Ingeniero de software. Desarrolla y mantiene BizDays Global: el código de la calculadora, las páginas de país y estas guías. Los ejemplos se calculan con la misma lógica que la herramienta."
+                : "Software engineer. He builds and maintains BizDays Global: the calculator code, the country pages and these guides. The examples are computed with the same logic as the tool."}
+            </p>
+            <Link
+              href={`/${locale}/about`}
+              className="mt-2 inline-flex items-center gap-1 font-medium text-primary-700 hover:underline"
+            >
+              {isEs ? "Fuentes de datos y metodología" : "Data sources and methodology"}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </aside>
 
         <AdSlot
           slot={AD_SLOTS.article}
           label={locale === "es" ? "Publicidad" : "Advertisement"}
           className="mt-12"
         />
+
+        {related.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-lg font-bold text-grey-900">
+              {isEs ? "Sigue leyendo" : "Keep reading"}
+            </h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/${locale}/blog/${item.slug}`}
+                    className="block h-full rounded-2xl border border-grey-200 p-4 transition-colors hover:border-primary-300 hover:bg-primary-50/40"
+                  >
+                    <span className="text-xs font-semibold uppercase tracking-wide text-primary-700">
+                      {item.category[locale]}
+                    </span>
+                    <span className="mt-1 block font-semibold leading-snug text-grey-900">
+                      {item.title[locale]}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* CTA */}
         <div className="mt-12 rounded-2xl border border-primary-100 bg-gradient-to-br from-primary-50 to-white p-6 text-center sm:p-8">

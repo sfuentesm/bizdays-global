@@ -49,3 +49,12 @@ export function formatLongDate(date: Date, locale: Locale): string {
 export function monthName(month: number, locale: Locale): string {
   return format(new Date(2026, month, 1), "LLLL", { locale: DATE_FNS_LOCALES[locale] });
 }
+
+/** "7 December 2026" / "7 de diciembre de 2026" from "YYYY-MM-DD". */
+export function formatIsoDateLong(isoDate: string, locale: Locale): string {
+  return format(
+    parseIsoDate(isoDate),
+    locale === "es" ? "d 'de' MMMM 'de' yyyy" : "d MMMM yyyy",
+    { locale: DATE_FNS_LOCALES[locale] }
+  );
+}

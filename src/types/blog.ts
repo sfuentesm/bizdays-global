@@ -17,14 +17,14 @@ export interface BlogPost {
   publishedAt: string;
   /** Last modified ISO string */
   updatedAt: string;
-  /** Reading time in minutes */
-  readingTime: Record<Locale, string>;
   /** Author name */
   author: string;
   /** SEO keywords (shared across locales) */
   keywords: string[];
   /** Category / tag */
   category: Record<Locale, string>;
+  /** Slugs of related articles shown at the end of the post */
+  related?: string[];
   /** Exclude from search engines and the sitemap */
   noindex?: boolean;
 }
