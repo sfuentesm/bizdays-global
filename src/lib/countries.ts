@@ -10,7 +10,9 @@ import type { Country, CountryCode, Locale } from "@/types";
 // Keep a small, high-quality subset of country pages indexable (the ones with
 // country-specific editorial content). The rest remain accessible to users but
 // are marked noindex.
-export const INDEXABLE_COUNTRY_CODES = ["ES", "US", "GB", "MX", "FR", "DE", "IT", "BR"] as const;
+export const INDEXABLE_COUNTRY_CODES = [
+  "US", "GB", "ES", "MX", "FR", "DE", "IT", "BR", "CA", "AU", "IN",
+] as const;
 const INDEXABLE_COUNTRY_CODE_SET = new Set<string>(INDEXABLE_COUNTRY_CODES);
 
 export function isIndexableCountryCode(code: string): boolean {

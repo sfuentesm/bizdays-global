@@ -4,169 +4,173 @@ export interface OfficialHolidaySource {
   authority: string;
   url: string;
   scope: string;
-  reviewNote: string;
+  /** Last date the link and its content were checked (YYYY-MM-DD) */
   reviewedAt: string;
 }
 
-interface LocalizedSourceText {
+interface SourceDefinition {
+  authority: string;
+  url: string;
   scope: Record<Locale, string>;
-  reviewNote: Record<Locale, string>;
+  reviewedAt: string;
 }
 
-const sourceText: Record<string, LocalizedSourceText> = {
-  ES: {
-    scope: {
-      en: "Employment-law basis and annual labour-calendar publications.",
-      es: "Base legal laboral y publicaciones anuales del calendario laboral.",
-    },
-    reviewNote: {
-      en: "Annual national and autonomous-community publications still need to be checked before using this as a verification record.",
-      es: "Las publicaciones anuales nacionales y autonómicas deben comprobarse antes de usar esto como registro de verificación.",
-    },
-  },
-  US: {
-    scope: {
-      en: "Federal holidays for federal employees; state and private-employer calendars may differ.",
-      es: "Festivos federales para empleados federales; los calendarios estatales y privados pueden diferir.",
-    },
-    reviewNote: {
-      en: "This is not a complete state or private-sector calendar.",
-      es: "No es un calendario completo para estados ni para el sector privado.",
-    },
-  },
-  GB: {
-    scope: {
-      en: "Bank holidays for England and Wales, Scotland, and Northern Ireland.",
-      es: "Festivos bancarios de Inglaterra y Gales, Escocia e Irlanda del Norte.",
-    },
-    reviewNote: {
-      en: "The regional calendars must be compared with the country page's output.",
-      es: "Los calendarios regionales deben compararse con los resultados de la página del país.",
-    },
-  },
-  MX: {
-    scope: {
-      en: "Federal labour-law basis for mandatory rest days.",
-      es: "Base federal de la legislación laboral para los días de descanso obligatorio.",
-    },
-    reviewNote: {
-      en: "The annual list and any electoral or local holidays need a separate review.",
-      es: "La lista anual y cualquier festivo electoral o local requieren una revisión separada.",
-    },
-  },
-  FR: {
-    scope: {
-      en: "Legal holidays, including general, Alsace-Moselle, and overseas distinctions.",
-      es: "Festivos legales, incluidas las diferencias generales, de Alsacia-Mosela y territoriales.",
-    },
-    reviewNote: {
-      en: "Regional and professional holidays may require additional sources.",
-      es: "Los festivos regionales y profesionales pueden requerir fuentes adicionales.",
-    },
-  },
-  DE: {
-    scope: {
-      en: "German working-time law and the federal/state distinction for public holidays.",
-      es: "Legislación alemana sobre tiempo de trabajo y diferencia entre festivos federales y regionales.",
-    },
-    reviewNote: {
-      en: "Germany has state-specific holidays; a state calendar must be selected before claiming full coverage.",
-      es: "Alemania tiene festivos específicos por estado; hay que seleccionar un calendario estatal antes de afirmar cobertura completa.",
-    },
-  },
-  IT: {
-    scope: {
-      en: "National legal basis for public holidays.",
-      es: "Base legal nacional de los festivos públicos.",
-    },
-    reviewNote: {
-      en: "Local patron-saint holidays and regional rules need separate review.",
-      es: "Los festivos patronales locales y las reglas regionales requieren una revisión separada.",
-    },
-  },
-  BR: {
-    scope: {
-      en: "Federal legal basis for national holidays.",
-      es: "Base legal federal de los festivos nacionales.",
-    },
-    reviewNote: {
-      en: "State and municipal holidays are outside this national source and need separate review.",
-      es: "Los festivos estatales y municipales quedan fuera de esta fuente nacional y requieren una revisión separada.",
-    },
-  },
-};
-
-const sources: Record<string, OfficialHolidaySource[]> = {
-  ES: [
-    {
-      authority: "Boletín Oficial del Estado (BOE)",
-      url: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
-      scope: sourceText.ES.scope.en,
-      reviewNote: sourceText.ES.reviewNote.en,
-      reviewedAt: "2026-11-09",
-    },
-  ],
+const sources: Record<string, SourceDefinition[]> = {
   US: [
     {
-      authority: "U.S. Office of Personnel Management",
+      authority: "U.S. Office of Personnel Management (OPM)",
       url: "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
-      scope: sourceText.US.scope.en,
-      reviewNote: sourceText.US.reviewNote.en,
-      reviewedAt: "2026-11-09",
+      scope: {
+        en: "The 11 federal holidays and the observed day when one falls on a Saturday (preceding Friday) or Sunday (following Monday).",
+        es: "Los 11 festivos federales y el día en que se observan cuando caen en sábado (viernes anterior) o domingo (lunes siguiente).",
+      },
+      reviewedAt: "2026-12-07",
+    },
+    {
+      authority: "Federal Reserve Board — Holidays Observed (K.8)",
+      url: "https://www.federalreserve.gov/aboutthefed/k8.htm",
+      scope: {
+        en: "Days when Federal Reserve Banks are closed, which drive ACH and Fedwire settlement dates.",
+        es: "Días en que cierran los bancos de la Reserva Federal, que determinan las fechas de liquidación de ACH y Fedwire.",
+      },
+      reviewedAt: "2026-12-07",
     },
   ],
   GB: [
     {
-      authority: "GOV.UK",
+      authority: "GOV.UK — UK bank holidays",
       url: "https://www.gov.uk/bank-holidays",
-      scope: sourceText.GB.scope.en,
-      reviewNote: sourceText.GB.reviewNote.en,
+      scope: {
+        en: "Bank holidays for England and Wales, Scotland and Northern Ireland, including substitute days.",
+        es: "Festivos bancarios de Inglaterra y Gales, Escocia e Irlanda del Norte, con los días sustitutivos.",
+      },
+      reviewedAt: "2026-12-07",
+    },
+  ],
+  ES: [
+    {
+      authority: "Boletín Oficial del Estado — Estatuto de los Trabajadores",
+      url: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+      scope: {
+        en: "Legal basis for public holidays (article 37.2: up to 14 a year, two of them local) and working time.",
+        es: "Base legal de las fiestas laborales (artículo 37.2: hasta 14 al año, dos de ellas locales) y de la jornada.",
+      },
       reviewedAt: "2026-11-09",
+    },
+    {
+      authority: "BOE — Fiestas laborales 2026 (BOE-A-2025-21667)",
+      url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667",
+      scope: {
+        en: "Official 2026 list of national and regional holidays, including the regions that move 1 November and 6 December to Monday. The 2027 list was published in the BOE on 13 October 2026.",
+        es: "Lista oficial de fiestas nacionales y autonómicas de 2026, con las comunidades que trasladan al lunes el 1 de noviembre y el 6 de diciembre. La de 2027 se publicó en el BOE el 13 de octubre de 2026.",
+      },
+      reviewedAt: "2026-12-07",
     },
   ],
   MX: [
     {
-      authority: "Cámara de Diputados de México",
+      authority: "Cámara de Diputados — Ley Federal del Trabajo",
       url: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
-      scope: sourceText.MX.scope.en,
-      reviewNote: sourceText.MX.reviewNote.en,
+      scope: {
+        en: "Mandatory rest days (article 74), weekly rest (article 69) and pay for working on a rest day (article 75).",
+        es: "Días de descanso obligatorio (artículo 74), descanso semanal (artículo 69) y pago por trabajar en día de descanso (artículo 75).",
+      },
       reviewedAt: "2026-11-09",
     },
   ],
   FR: [
     {
-      authority: "Service-Public.fr",
-      url: "https://www.service-public.fr/particuliers/vosdroits/F2405?lang=en",
-      scope: sourceText.FR.scope.en,
-      reviewNote: sourceText.FR.reviewNote.en,
-      reviewedAt: "2026-11-09",
+      authority: "Service-Public.gouv.fr",
+      url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2405",
+      scope: {
+        en: "The 11 legal holidays, the 1 May rule, Alsace-Moselle holidays and what happens when a holiday falls on a day off.",
+        es: "Los 11 festivos legales, la regla del 1 de mayo, los festivos de Alsacia-Mosela y qué ocurre si un festivo cae en día no laborable.",
+      },
+      reviewedAt: "2026-12-07",
     },
   ],
   DE: [
     {
-      authority: "Gesetze im Internet",
+      authority: "Gesetze im Internet — Arbeitszeitgesetz § 9",
       url: "https://www.gesetze-im-internet.de/arbzg/__9.html",
-      scope: sourceText.DE.scope.en,
-      reviewNote: sourceText.DE.reviewNote.en,
+      scope: {
+        en: "Ban on work on Sundays and public holidays; the holidays themselves are set by each federal state.",
+        es: "Prohibición de trabajar en domingos y festivos; los festivos los fija cada estado federado.",
+      },
       reviewedAt: "2026-11-09",
     },
   ],
   IT: [
     {
-      authority: "Normattiva",
+      authority: "Normattiva — Legge 27 maggio 1949, n. 260",
       url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1949-05-27;260",
-      scope: sourceText.IT.scope.en,
-      reviewNote: sourceText.IT.reviewNote.en,
+      scope: {
+        en: "National list of public holidays.",
+        es: "Lista nacional de festivos.",
+      },
       reviewedAt: "2026-11-09",
+    },
+    {
+      authority: "Normattiva — Legge 8 ottobre 2025, n. 151",
+      url: "https://www.normattiva.it/eli/id/2025/10/10/25G00153/ORIGINAL",
+      scope: {
+        en: "Restores 4 October (Saint Francis of Assisi) as a national holiday from 2026.",
+        es: "Recupera el 4 de octubre (San Francisco de Asís) como festivo nacional desde 2026.",
+      },
+      reviewedAt: "2026-12-07",
     },
   ],
   BR: [
     {
-      authority: "Presidência da República — Planalto",
+      authority: "Planalto — Lei nº 662/1949",
       url: "https://www.planalto.gov.br/ccivil_03/leis/l0662.htm",
-      scope: sourceText.BR.scope.en,
-      reviewNote: sourceText.BR.reviewNote.en,
+      scope: {
+        en: "Federal law listing the national holidays.",
+        es: "Ley federal con la lista de festivos nacionales.",
+      },
       reviewedAt: "2026-11-09",
+    },
+    {
+      authority: "Planalto — Lei nº 14.759/2023",
+      url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
+      scope: {
+        en: "Makes 20 November (National Day of Zumbi and Black Awareness) a national holiday.",
+        es: "Declara festivo nacional el 20 de noviembre (Día Nacional de Zumbi y de la Conciencia Negra).",
+      },
+      reviewedAt: "2026-12-07",
+    },
+  ],
+  CA: [
+    {
+      authority: "Government of Canada — Federal labour standards",
+      url: "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html",
+      scope: {
+        en: "The 10 general holidays for employees of federally regulated employers under the Canada Labour Code.",
+        es: "Los 10 festivos generales para empleados de empresas reguladas a nivel federal según el Código del Trabajo de Canadá.",
+      },
+      reviewedAt: "2026-12-07",
+    },
+  ],
+  AU: [
+    {
+      authority: "Fair Work Ombudsman — Public holidays",
+      url: "https://www.fairwork.gov.au/employment-conditions/public-holidays",
+      scope: {
+        en: "National public holidays under the National Employment Standards and links to each state's list.",
+        es: "Festivos nacionales según las National Employment Standards y enlaces a la lista de cada estado.",
+      },
+      reviewedAt: "2026-12-07",
+    },
+  ],
+  IN: [
+    {
+      authority: "Reserve Bank of India — Holiday matrix",
+      url: "https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx",
+      scope: {
+        en: "Bank holidays by RBI regional office; banks are also closed on the second and fourth Saturdays.",
+        es: "Festivos bancarios por oficina regional del RBI; los bancos cierran además el segundo y el cuarto sábado.",
+      },
+      reviewedAt: "2026-12-07",
     },
   ],
 };
@@ -176,11 +180,9 @@ export function getOfficialHolidaySources(
   locale: Locale
 ): OfficialHolidaySource[] {
   return (sources[countryCode.toUpperCase()] ?? []).map((source) => ({
-    ...source,
-    scope: sourceText[countryCode.toUpperCase()]?.scope[locale] ?? source.scope,
-    reviewNote:
-      sourceText[countryCode.toUpperCase()]?.reviewNote[locale] ??
-      source.reviewNote,
+    authority: source.authority,
+    url: source.url,
+    scope: source.scope[locale],
     reviewedAt: source.reviewedAt,
   }));
 }

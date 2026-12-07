@@ -129,3 +129,15 @@ describe("holiday data provenance", () => {
     expect(HOLIDAY_DATA_SOURCE.version).toBe(pkg.version);
   });
 });
+
+describe("indexable country pages", () => {
+  it("have an editorial profile and official sources", async () => {
+    const { INDEXABLE_COUNTRY_CODES } = await import("@/lib/countries");
+    const { getCountryProfile } = await import("@/lib/country-profiles");
+    const { getOfficialHolidaySources } = await import("@/lib/official-holiday-sources");
+    for (const code of INDEXABLE_COUNTRY_CODES) {
+      expect(getCountryProfile(code), code).toBeDefined();
+      expect(getOfficialHolidaySources(code, "en").length, code).toBeGreaterThan(0);
+    }
+  });
+});
