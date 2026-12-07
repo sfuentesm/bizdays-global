@@ -27,7 +27,10 @@ import {
   calculateEndDate,
   getHolidaysForYear,
   getMonthlyBusinessDays,
+  getWeekendDays,
 } from "@/lib/business-days";
+import { getPostBySlug } from "@/lib/blog";
+import type { BlogPost } from "@/types/blog";
 import { getCountryProfile } from "@/lib/country-profiles";
 import { getOfficialHolidaySources } from "@/lib/official-holiday-sources";
 import { formatWeekend } from "@/lib/date-format";
@@ -73,22 +76,25 @@ export async function generateMetadata({ params }: CountryPageProps) {
   );
 }
 
-const RELATED_GUIDES: Array<{ slug: string; title: Record<Locale, string> }> = [
-  {
-    slug: "how-to-calculate-business-days-between-two-dates",
-    title: {
-      en: "How to calculate business days between two dates",
-      es: "Cómo calcular días laborables entre dos fechas",
-    },
-  },
-  {
-    slug: "business-days-in-excel-and-google-sheets",
-    title: {
-      en: "Business days in Excel and Google Sheets",
-      es: "Días laborables en Excel y Google Sheets",
-    },
-  },
-];
+function hasCustomWeekend(code: string): boolean {
+  const weekend = getWeekendDays(code);
+  return !(weekend.length === 2 && weekend.includes(0) && weekend.includes(6));
+}
+
+/** Blog guides linked from a country page, most specific first. */
+function getRelatedGuides(code: string): BlogPost[] {
+  const slugs = [
+    code === "ES" ? "spain-business-days-legal-deadlines" : null,
+    hasCustomWeekend(code) ? "friday-saturday-weekend-countries" : null,
+    "business-days-in-2027",
+    "how-to-calculate-business-days-between-two-dates",
+    "business-days-in-excel-and-google-sheets",
+  ].filter((slug): slug is string => Boolean(slug));
+  return slugs
+    .map((slug) => getPostBySlug(slug))
+    .filter((post): post is BlogPost => Boolean(post))
+    .slice(0, 4);
+}
 
 export default async function CountryCalculatorPage({ params }: CountryPageProps) {
   const { lang, country: countrySlug } = await params;
@@ -300,7 +306,7 @@ export default async function CountryCalculatorPage({ params }: CountryPageProps
             {es ? "Guías relacionadas" : "Related guides"}
           </h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {RELATED_GUIDES.map((guide) => (
+            {getRelatedGuides(code).map((guide) => (
               <li key={guide.slug}>
                 <Link
                   href={`/${locale}/blog/${guide.slug}`}
