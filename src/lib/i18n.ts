@@ -14,7 +14,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       title: "Business Day Calculator — Working Days & Holidays",
       description:
         "Calculate working days, delivery dates and public holidays for 170+ countries. Free calculator with forward and backward counting.",
-      titleTemplate: "Business Days Calculator for {country} | BizDays Global",
+      titleTemplate: "Business Days Calculator for {country} | Holidays & Working Days",
       descriptionTemplate:
         "Calculate working days in {country} excluding weekends and {country} public holidays. Free online tool for delivery date planning.",
     },

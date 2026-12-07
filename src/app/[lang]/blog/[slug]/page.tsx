@@ -14,8 +14,8 @@ import { AdSenseScript } from "@/components/ads/adsense-script";
 import { AdSlot } from "@/components/ads/ad-slot";
 import { AD_SLOTS } from "@/lib/ads";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com";
+import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, homeCrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 
 /* ── Static params ── */
 export async function generateStaticParams() {
@@ -44,35 +44,19 @@ export async function generateMetadata({
   const locale = lang as Locale;
 
   return {
-    title: post.title[locale],
-    description: post.description[locale],
-    keywords: post.keywords,
-    authors: [{ name: post.author, url: `${SITE_URL}/${locale}/about` }],
-    ...(post.slug === "public-holidays-2025-complete-guide-international-teams"
-      ? {
-          robots: {
-            index: false,
-            follow: true,
-            googleBot: { index: false, follow: true },
-          },
-        }
-      : {}),
-    openGraph: {
-      type: "article",
+    ...buildPageMetadata({
+      locale,
+      path: `/blog/${post.slug}`,
       title: post.title[locale],
       description: post.description[locale],
+      type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.author],
-      url: `${SITE_URL}/${locale}/blog/${post.slug}`,
-    },
-    alternates: {
-      canonical: `${SITE_URL}/${locale}/blog/${post.slug}`,
-      languages: {
-        en: `${SITE_URL}/en/blog/${post.slug}`,
-        es: `${SITE_URL}/es/blog/${post.slug}`,
-      },
-    },
+      noindex: post.noindex,
+    }),
+    keywords: post.keywords,
+    authors: [{ name: post.author, url: absoluteUrl(`/${locale}/about`) }],
   };
 }
 
@@ -90,34 +74,39 @@ export default async function BlogArticlePage({
 
   const locale = lang as Locale;
 
+  const articleUrl = absoluteUrl(`/${locale}/blog/${post.slug}`);
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title[locale],
     description: post.description[locale],
+    inLanguage: locale,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
+    image: absoluteUrl(locale === "es" ? "/images/og/og-es.png" : "/images/og/og-default.png"),
     author: {
       "@type": "Person",
-      name: "Sergio Fuentes",
+      name: post.author,
       jobTitle: "Software Engineer",
-      url: `${SITE_URL}/${locale}/about`,
+      url: absoluteUrl(`/${locale}/about`),
     },
     publisher: {
       "@type": "Organization",
       name: "BizDays Global",
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo/logo-512.png` },
+      logo: { "@type": "ImageObject", url: absoluteUrl("/images/logo/logo-512.png") },
     },
-    mainEntityOfPage: `${SITE_URL}/${locale}/blog/${post.slug}`,
+    mainEntityOfPage: articleUrl,
   };
+  const breadcrumbs = breadcrumbJsonLd([
+    homeCrumb(locale),
+    { name: "Blog", path: `/${locale}/blog` },
+    { name: post.title[locale], path: `/${locale}/blog/${post.slug}` },
+  ]);
 
   return (
     <>
       <AdSenseScript />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
+      <JsonLd data={[articleJsonLd, breadcrumbs]} />
 
       {/* Hero */}
       <section className="bg-gradient-to-b from-primary-950 via-primary-900 to-primary-800 py-12 sm:py-16">

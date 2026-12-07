@@ -53,27 +53,12 @@ export async function generateMetadata({ params }: CountryPageProps) {
   const countryData = getCountryBySlug(countrySlug);
   if (!countryData) return {};
 
-  const base = generateCountryMetadata(
+  return generateCountryMetadata(
     lang,
     getLocalizedCountryName(countryData.code, lang),
-    countrySlug
+    countrySlug,
+    !isIndexableCountryCode(countryData.code)
   );
-  const indexable = isIndexableCountryCode(countryData.code);
-
-  return {
-    ...base,
-    robots: indexable
-      ? {
-          index: true,
-          follow: true,
-          googleBot: { index: true, follow: true },
-        }
-      : {
-          index: false,
-          follow: true,
-          googleBot: { index: false, follow: true },
-        },
-  };
 }
 
 export default async function CountryCalculatorPage({

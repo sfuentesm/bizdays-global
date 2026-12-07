@@ -9,20 +9,20 @@ import { isValidLocale, getDictionary } from "@/lib/i18n";
 import { getAllPosts } from "@/lib/blog";
 import type { Locale } from "@/types";
 import { AdSenseScript } from "@/components/ads/adsense-script";
+import { breadcrumbJsonLd, buildPageMetadata, homeCrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com";
 
 const blogMeta: Record<Locale, { title: string; description: string }> = {
   en: {
     title: "Blog — Business Days Guides & Resources",
     description:
-      "Expert guides on calculating business days, international public holidays, and deadline planning for global teams.",
+      "Step-by-step guides on counting business days, Excel and Google Sheets formulas, public holidays by country, payment terms and deadline planning.",
   },
   es: {
     title: "Blog — Guías y recursos sobre días laborables",
     description:
-      "Guías expertas sobre cálculo de días laborables, festivos internacionales y planificación de plazos para equipos globales.",
+      "Guías paso a paso para contar días hábiles, fórmulas de Excel y Google Sheets, festivos por país, plazos de pago y planificación de entregas.",
   },
 };
 
@@ -35,22 +35,12 @@ export async function generateMetadata({
   if (!isValidLocale(lang)) return {};
   const meta = blogMeta[lang];
 
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    path: "/blog",
     title: meta.title,
     description: meta.description,
-    alternates: {
-      canonical: `${SITE_URL}/${lang}/blog`,
-      languages: {
-        en: `${SITE_URL}/en/blog`,
-        es: `${SITE_URL}/es/blog`,
-      },
-    },
-    openGraph: {
-      title: meta.title,
-      description: meta.description,
-      url: `${SITE_URL}/${lang}/blog`,
-    },
-  };
+  });
 }
 
 export default async function BlogPage({
@@ -74,6 +64,9 @@ export default async function BlogPage({
   return (
     <div className="bg-white">
       <AdSenseScript />
+      <JsonLd
+        data={breadcrumbJsonLd([homeCrumb(locale), { name: "Blog", path: `/${locale}/blog` }])}
+      />
       {/* Hero */}
       <section className="bg-gradient-to-b from-primary-950 via-primary-900 to-primary-800 py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">

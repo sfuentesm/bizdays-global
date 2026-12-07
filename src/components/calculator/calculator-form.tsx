@@ -81,7 +81,7 @@ function CalculatorForm({
               <CalendarDays className="w-6 h-6 text-primary-600" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-grey-900">{dict.title}</h1>
+              <h2 className="text-xl font-bold text-grey-900">{dict.title}</h2>
               <p className="text-sm text-grey-500">{dict.subtitle}</p>
             </div>
           </div>

@@ -13,9 +13,9 @@ import { calculateEndDate, getCustomWeekendCountries } from "@/lib/business-days
 import { getCountryPath, getLocalizedCountryName } from "@/lib/countries";
 import { getCountriesWithOfficialSources } from "@/lib/official-holiday-sources";
 import { HOLIDAY_DATA_SOURCE, formatSourceDate } from "@/lib/data-source";
+import { breadcrumbJsonLd, buildPageMetadata, homeCrumb } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -35,22 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ? "Quién desarrolla BizDays Global, de dónde salen los festivos (date-holidays y fuentes oficiales), cómo se calcula cada fecha y qué limitaciones tiene."
       : "Who builds BizDays Global, where the holiday data comes from (date-holidays and official sources), how each date is calculated, and its limitations.";
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `${SITE_URL}/${locale}/about`,
-      languages: {
-        en: `${SITE_URL}/en/about`,
-        es: `${SITE_URL}/es/about`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: `${SITE_URL}/${locale}/about`,
-    },
-  };
+  return buildPageMetadata({ locale, path: "/about", title, description });
 }
 
 const WEEKDAY_NAMES: Record<Locale, string[]> = {
@@ -104,6 +89,12 @@ export default async function AboutPage({ params }: PageProps) {
   return (
     <div className="bg-white">
       <AdSenseScript />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          homeCrumb(locale),
+          { name: isEs ? "Acerca de" : "About", path: `/${locale}/about` },
+        ])}
+      />
       <section className="bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-200/80">

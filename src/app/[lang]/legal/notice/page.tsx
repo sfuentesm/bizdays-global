@@ -9,9 +9,8 @@ import type { Metadata } from "next";
 import { isValidLocale, getDictionary } from "@/lib/i18n";
 import { LegalPageLayout } from "@/components/legal/legal-page-layout";
 import type { Locale } from "@/types";
+import { buildPageMetadata } from "@/lib/seo";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -21,15 +20,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    path: "/legal/notice",
     title: dict.legal.legalNotice.title,
     description: dict.legal.legalNotice.description,
-    robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
-    alternates: {
-      canonical: `${SITE_URL}/${lang}/legal/notice`,
-      languages: { en: `${SITE_URL}/en/legal/notice`, es: `${SITE_URL}/es/legal/notice` },
-    },
-  };
+    noindex: true,
+  });
 }
 
 export default async function LegalNoticePage({ params }: PageProps) {

@@ -194,23 +194,3 @@ export interface LegalSection {
   heading: string;
   content: string;
 }
-
-/** JSON-LD SoftwareApplication schema */
-export interface SoftwareApplicationJsonLd {
-  "@context": "https://schema.org";
-  "@type": "SoftwareApplication";
-  name: string;
-  description: string;
-  applicationCategory: string;
-  operatingSystem: string;
-  offers: {
-    "@type": "Offer";
-    price: string;
-    priceCurrency: string;
-  };
-  aggregateRating?: {
-    "@type": "AggregateRating";
-    ratingValue: string;
-    ratingCount: string;
-  };
-}

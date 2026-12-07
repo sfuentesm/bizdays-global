@@ -793,6 +793,7 @@ export const blogPosts: BlogPost[] = [
 
   {
     slug: "public-holidays-2025-complete-guide-international-teams",
+    noindex: true,
     title: {
       en: "Public Holidays 2025: A Complete Guide for International Teams",
       es: "Festivos 2025: Guía completa para equipos internacionales",

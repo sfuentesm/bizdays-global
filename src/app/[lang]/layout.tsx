@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 
 import { isValidLocale, getDictionary, locales } from "@/lib/i18n";
-import { generateBaseMetadata, generateJsonLd } from "@/lib/seo";
+import { generateBaseMetadata } from "@/lib/seo";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import type { Locale } from "@/types";
@@ -40,14 +40,9 @@ export default async function LangLayout({ children, params }: LangLayoutProps) 
 
   const locale = lang as Locale;
   const dict = getDictionary(locale);
-  const jsonLd = generateJsonLd();
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <Header lang={locale} nav={dict.nav} />
       <main className="flex-1">{children}</main>
       <Footer dict={dict.common.footer} lang={locale} />

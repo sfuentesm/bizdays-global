@@ -25,4 +25,6 @@ export interface BlogPost {
   keywords: string[];
   /** Category / tag */
   category: Record<Locale, string>;
+  /** Exclude from search engines and the sitemap */
+  noindex?: boolean;
 }

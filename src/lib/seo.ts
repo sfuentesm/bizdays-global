@@ -4,131 +4,206 @@
 // ============================================
 
 import type { Metadata } from "next";
-import type { Locale, SoftwareApplicationJsonLd } from "@/types";
+import type { Locale } from "@/types";
 import { getDictionary } from "@/lib/i18n";
 
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com";
+
+export const SITE_NAME = "BizDays Global";
+
+/** Last substantive update of the site-wide pages (home, about). */
+export const SITE_CONTENT_UPDATED = "2026-12-07";
+
+const OG_IMAGES: Record<Locale, string> = {
+  en: "/images/og/og-default.png",
+  es: "/images/og/og-es.png",
+};
+
+/** Absolute URL for a path such as "/en/blog". */
+export function absoluteUrl(path: string): string {
+  return `${SITE_URL}${path}`;
+}
+
 /**
- * Generate base metadata for the site.
+ * hreflang alternates for a page that exists in both locales.
+ * `pathWithoutLocale` starts with "/" or is "" for the home page.
+ * x-default points to the English version.
  */
-export function generateBaseMetadata(locale: Locale): Metadata {
-  const dict = getDictionary(locale);
-  const SITE_URL =
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com";
-  const ogImage =
-    locale === "es"
-      ? `${SITE_URL}/images/og/og-es.png`
-      : `${SITE_URL}/images/og/og-default.png`;
+export function localeAlternates(pathWithoutLocale: string) {
+  return {
+    en: absoluteUrl(`/en${pathWithoutLocale}`),
+    es: absoluteUrl(`/es${pathWithoutLocale}`),
+    "x-default": absoluteUrl(`/en${pathWithoutLocale}`),
+  };
+}
+
+interface PageMetadataInput {
+  locale: Locale;
+  /** Path without the locale prefix: "" (home), "/about", "/blog/slug"… */
+  path: string;
+  title: string;
+  description: string;
+  /** Use the title as-is instead of appending "| BizDays Global" */
+  absoluteTitle?: boolean;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+  noindex?: boolean;
+}
+
+/**
+ * Complete, consistent metadata for a page: canonical, hreflang (+x-default),
+ * Open Graph and Twitter all describe the same page.
+ */
+export function buildPageMetadata({
+  locale,
+  path,
+  title,
+  description,
+  absoluteTitle = false,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  authors,
+  noindex = false,
+}: PageMetadataInput): Metadata {
+  const url = absoluteUrl(`/${locale}${path}`);
+  const image = absoluteUrl(OG_IMAGES[locale]);
+  const socialTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
 
   return {
-    title: {
-      default: dict.meta.title,
-      template: `%s | BizDays Global`,
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: localeAlternates(path),
     },
-    description: dict.meta.description,
-    keywords: [
-      "business days calculator",
-      "working days calculator",
-      "delivery date calculator",
-      "exclude holidays",
-      "public holidays",
-      "calculadora días laborables",
-      "días hábiles",
-    ],
-    authors: [{ name: "Sergio Fuentes", url: `${SITE_URL}/${locale}/about` }],
-    creator: "Sergio Fuentes",
-    metadataBase: new URL(SITE_URL),
     openGraph: {
-      type: "website",
+      type,
+      url,
+      siteName: SITE_NAME,
       locale: locale === "es" ? "es_ES" : "en_US",
-      siteName: "BizDays Global",
-      title: dict.meta.title,
-      description: dict.meta.description,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: dict.meta.title,
-        },
-      ],
+      alternateLocale: locale === "es" ? "en_US" : "es_ES",
+      title: socialTitle,
+      description,
+      images: [{ url: image, width: 1200, height: 630, alt: socialTitle }],
+      ...(type === "article"
+        ? { publishedTime, modifiedTime, authors }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
-      title: dict.meta.title,
-      description: dict.meta.description,
-      images: [ogImage],
+      title: socialTitle,
+      description,
+      images: [image],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    alternates: {
-      canonical: `${SITE_URL}/${locale}`,
-      languages: {
-        en: `${SITE_URL}/en`,
-        es: `${SITE_URL}/es`,
-      },
-    },
+    robots: noindex
+      ? { index: false, follow: true, googleBot: { index: false, follow: true } }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
   };
 }
 
 /**
- * Generate country-specific metadata for SEO programmatic pages.
+ * Base metadata for the [lang] layout and the home page.
+ */
+export function generateBaseMetadata(locale: Locale): Metadata {
+  const dict = getDictionary(locale);
+  return {
+    ...buildPageMetadata({
+      locale,
+      path: "",
+      title: dict.meta.title,
+      description: dict.meta.description,
+    }),
+    title: {
+      default: dict.meta.title,
+      template: `%s | ${SITE_NAME}`,
+    },
+    authors: [{ name: "Sergio Fuentes", url: absoluteUrl(`/${locale}/about`) }],
+    creator: "Sergio Fuentes",
+    metadataBase: new URL(SITE_URL),
+  };
+}
+
+/**
+ * Country page metadata.
  */
 export function generateCountryMetadata(
   locale: Locale,
   countryName: string,
-  countrySlug: string
+  countrySlug: string,
+  noindex: boolean
 ): Metadata {
   const dict = getDictionary(locale);
+  return buildPageMetadata({
+    locale,
+    path: `/calculator/business-days/${countrySlug}`,
+    title: dict.meta.titleTemplate.replace(/{country}/g, countryName),
+    description: dict.meta.descriptionTemplate.replace(/{country}/g, countryName),
+    noindex,
+  });
+}
 
-  const title = dict.meta.titleTemplate.replace("{country}", countryName);
-  const description = dict.meta.descriptionTemplate.replace(
-    /{country}/g,
-    countryName
-  );
+// ── JSON-LD ─────────────────────────────────
 
+export interface BreadcrumbItem {
+  name: string;
+  /** Path including locale, e.g. "/en/blog" */
+  path: string;
+}
+
+export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
   return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url: `/${locale}/calculator/business-days/${countrySlug}`,
-    },
-    alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com"}/${locale}/calculator/business-days/${countrySlug}`,
-      languages: {
-        en: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com"}/en/calculator/business-days/${countrySlug}`,
-        es: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com"}/es/calculator/business-days/${countrySlug}`,
-      },
-    },
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
   };
 }
 
-/**
- * Generate SoftwareApplication JSON-LD schema.
- */
-export function generateJsonLd(): SoftwareApplicationJsonLd {
+export function webApplicationJsonLd({
+  locale,
+  path,
+  name,
+  description,
+}: {
+  locale: Locale;
+  path: string;
+  name: string;
+  description: string;
+}) {
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "BizDays Global",
-    description:
-      "Free online business days calculator. Calculate delivery dates excluding weekends and public holidays for 100+ countries.",
+    "@type": "WebApplication",
+    name,
+    description,
+    url: absoluteUrl(path),
+    inLanguage: locale,
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+    operatingSystem: "Any (web browser)",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
+}
+
+/** Localized name of the home page for breadcrumbs. */
+export function homeCrumb(locale: Locale): BreadcrumbItem {
+  return { name: locale === "es" ? "Inicio" : "Home", path: `/${locale}` };
 }
