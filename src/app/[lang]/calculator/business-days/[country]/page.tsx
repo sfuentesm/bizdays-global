@@ -9,11 +9,12 @@ import { notFound, redirect } from "next/navigation";
 import { isValidLocale, getDictionary, locales } from "@/lib/i18n";
 import { generateCountryMetadata } from "@/lib/seo";
 import {
-  getSupportedCountries,
+  getCountriesForLocale,
   getCountryBySlug,
   getCountryByLegacySlug,
   getAllCountrySlugs,
-  countryNameToSlug,
+  getCountryPath,
+  getLocalizedCountryName,
   isIndexableCountryCode,
 } from "@/lib/countries";
 import { getHolidaysForYear } from "@/lib/business-days";
@@ -49,7 +50,11 @@ export async function generateMetadata({ params }: CountryPageProps) {
   const countryData = getCountryBySlug(countrySlug);
   if (!countryData) return {};
 
-  const base = generateCountryMetadata(lang, countryData.name, countrySlug);
+  const base = generateCountryMetadata(
+    lang,
+    getLocalizedCountryName(countryData.code, lang),
+    countrySlug
+  );
   const indexable = isIndexableCountryCode(countryData.code);
 
   return {
@@ -77,21 +82,24 @@ export default async function CountryCalculatorPage({
 
   const locale = lang as Locale;
   const dict = getDictionary(locale);
-  const countries = getSupportedCountries();
-  const countryData = getCountryBySlug(countrySlug);
+  const countries = getCountriesForLocale(locale);
+  const rawCountry = getCountryBySlug(countrySlug);
 
-  if (!countryData) {
+  if (!rawCountry) {
     const legacyCountry = getCountryByLegacySlug(countrySlug);
     if (legacyCountry) {
-      redirect(
-        `/${locale}/calculator/business-days/${countryNameToSlug(legacyCountry.name)}`
-      );
+      redirect(getCountryPath(locale, legacyCountry.code));
     }
     notFound();
   }
 
+  const countryData = {
+    ...rawCountry,
+    name: getLocalizedCountryName(rawCountry.code, locale),
+  };
+
   const currentYear = new Date().getFullYear();
-  const holidays = getHolidaysForYear(countryData.code, currentYear);
+  const holidays = getHolidaysForYear(countryData.code, currentYear, locale);
   const topHolidays = holidays.slice(0, 6);
   const faqJsonLd = {
     "@context": "https://schema.org",

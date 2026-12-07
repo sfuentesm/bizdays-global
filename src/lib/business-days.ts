@@ -3,9 +3,59 @@
 // Pure logic, no UI dependencies
 // ============================================
 
-import { addDays, isSaturday, isSunday, isWeekend, format, differenceInCalendarDays, isBefore, isAfter, isEqual } from "date-fns";
+import { addDays, format, differenceInCalendarDays } from "date-fns";
 import Holidays from "date-holidays";
-import type { CalculatorInput, CalculatorResult, SkippedHoliday } from "@/types";
+import type { CalculatorInput, CalculatorResult, Locale, SkippedHoliday } from "@/types";
+
+/** Day indexes as returned by Date#getDay(): 0 = Sunday … 6 = Saturday. */
+const SUNDAY = 0;
+const FRIDAY = 5;
+const SATURDAY = 6;
+
+const DEFAULT_WEEKEND: readonly number[] = [SATURDAY, SUNDAY];
+
+/**
+ * Countries whose official weekly rest days differ from Saturday–Sunday.
+ * Only countries available in date-holidays are listed. Sub-national
+ * exceptions (e.g. some Malaysian states) are not modelled.
+ */
+const WEEKEND_BY_COUNTRY: Record<string, readonly number[]> = {
+  // Friday–Saturday
+  BD: [FRIDAY, SATURDAY], // Bangladesh
+  BH: [FRIDAY, SATURDAY], // Bahrain
+  DZ: [FRIDAY, SATURDAY], // Algeria
+  EG: [FRIDAY, SATURDAY], // Egypt
+  IL: [FRIDAY, SATURDAY], // Israel
+  LY: [FRIDAY, SATURDAY], // Libya
+  SA: [FRIDAY, SATURDAY], // Saudi Arabia
+  SD: [FRIDAY, SATURDAY], // Sudan
+  // Friday only (Iranian Labour Law, art. 62)
+  IR: [FRIDAY],
+  // Friday and Sunday
+  BN: [FRIDAY, SUNDAY], // Brunei
+};
+
+/**
+ * Weekly rest days for a country (0 = Sunday … 6 = Saturday).
+ */
+export function getWeekendDays(countryCode: string): readonly number[] {
+  return WEEKEND_BY_COUNTRY[countryCode.toUpperCase()] ?? DEFAULT_WEEKEND;
+}
+
+/**
+ * Effective weekend once the "Saturday is a working day" option is applied.
+ */
+function getEffectiveWeekend(countryCode: string, includeSaturdays: boolean): Set<number> {
+  const weekend = new Set(getWeekendDays(countryCode));
+  if (includeSaturdays) weekend.delete(SATURDAY);
+  return weekend;
+}
+
+function createHolidays(countryCode: string, locale?: Locale): Holidays {
+  return locale
+    ? new Holidays(countryCode.toUpperCase(), { languages: [locale] })
+    : new Holidays(countryCode.toUpperCase());
+}
 
 /**
  * Check if a given date is a public holiday for the specified country.
@@ -29,19 +79,12 @@ function getHolidayName(date: Date, holidays: Holidays): string | null {
 function isNonWorkingDay(
   date: Date,
   holidays: Holidays,
-  includeSaturdays: boolean
+  weekend: Set<number>
 ): { skip: boolean; holidayName: string | null } {
-  // Sunday is always non-working
-  if (isSunday(date)) {
+  if (weekend.has(date.getDay())) {
     return { skip: true, holidayName: null };
   }
 
-  // Saturday is non-working unless includeSaturdays is true
-  if (isSaturday(date) && !includeSaturdays) {
-    return { skip: true, holidayName: null };
-  }
-
-  // Check for public holidays
   const holidayName = getHolidayName(date, holidays);
   if (holidayName) {
     return { skip: true, holidayName };
@@ -57,9 +100,10 @@ function isNonWorkingDay(
  * @returns Calculator result with end date and details
  */
 export function calculateEndDate(input: CalculatorInput): CalculatorResult {
-  const { startDate, businessDays, countryCode, includeSaturdays } = input;
+  const { startDate, businessDays, countryCode, includeSaturdays, locale } = input;
 
-  const holidays = new Holidays(countryCode.toUpperCase());
+  const holidays = createHolidays(countryCode, locale);
+  const weekend = getEffectiveWeekend(countryCode, includeSaturdays);
 
   const direction = businessDays >= 0 ? 1 : -1;
   let remainingDays = Math.abs(businessDays);
@@ -70,11 +114,7 @@ export function calculateEndDate(input: CalculatorInput): CalculatorResult {
   while (remainingDays > 0) {
     currentDate = addDays(currentDate, direction);
 
-    const { skip, holidayName } = isNonWorkingDay(
-      currentDate,
-      holidays,
-      includeSaturdays
-    );
+    const { skip, holidayName } = isNonWorkingDay(currentDate, holidays, weekend);
 
     if (skip) {
       if (holidayName) {
@@ -122,6 +162,9 @@ interface SummaryStrings {
   summaryHolidays: string;
   summaryNone: string;
   summaryAnd: string;
+  /** Optional explicit plurals (default: singular + "s") */
+  summaryWeekendDaysPlural?: string;
+  summaryHolidaysPlural?: string;
 }
 
 export function buildSummary(
@@ -137,18 +180,21 @@ export function buildSummary(
     summaryAnd: "and",
   };
 
+  const weekendLabel = (n: number) =>
+    n === 1 ? s.summaryWeekendDays : s.summaryWeekendDaysPlural ?? `${s.summaryWeekendDays}s`;
+  const holidayLabel = (n: number) =>
+    n === 1 ? s.summaryHolidays : s.summaryHolidaysPlural ?? `${s.summaryHolidays}s`;
+
   const parts: string[] = [];
 
   if (skippedWeekends > 0) {
-    parts.push(
-      `${skippedWeekends} ${s.summaryWeekendDays}${skippedWeekends !== 1 ? "s" : ""}`
-    );
+    parts.push(`${skippedWeekends} ${weekendLabel(skippedWeekends)}`);
   }
 
   if (skippedHolidays.length > 0) {
     const holidayNames = skippedHolidays.map((h) => h.name).join(", ");
     parts.push(
-      `${skippedHolidays.length} ${s.summaryHolidays}${skippedHolidays.length !== 1 ? "s" : ""} (${holidayNames})`
+      `${skippedHolidays.length} ${holidayLabel(skippedHolidays.length)} (${holidayNames})`
     );
   }
 
@@ -159,20 +205,80 @@ export function buildSummary(
   return `${s.summarySkipped} ${parts.join(` ${s.summaryAnd} `)}.`;
 }
 
+export interface PublicHoliday {
+  /** "YYYY-MM-DD" */
+  date: string;
+  name: string;
+  /** True when date-holidays marks the day as an observed/substitute day */
+  substitute: boolean;
+  /** True when the date falls on the country's weekly rest day */
+  onWeekend: boolean;
+}
+
 /**
  * Get all public holidays for a country in a given year.
+ * Names are returned in the requested locale when a translation exists.
  */
 export function getHolidaysForYear(
   countryCode: string,
-  year: number
-): Array<{ date: string; name: string }> {
-  const holidays = new Holidays(countryCode.toUpperCase());
-  const allHolidays = holidays.getHolidays(year);
+  year: number,
+  locale?: Locale
+): PublicHoliday[] {
+  const holidays = createHolidays(countryCode, locale);
+  const weekend = new Set(getWeekendDays(countryCode));
 
-  return allHolidays
+  return holidays
+    .getHolidays(year)
     .filter((h) => h.type === "public")
-    .map((h) => ({
-      date: h.date.split(" ")[0], // "YYYY-MM-DD"
-      name: h.name,
-    }));
+    .map((h) => {
+      const date = h.date.split(" ")[0]; // "YYYY-MM-DD"
+      const day = new Date(`${date}T00:00:00`).getDay();
+      return {
+        date,
+        name: h.name,
+        substitute: Boolean(h.substitute),
+        onWeekend: weekend.has(day),
+      };
+    });
+}
+
+export interface MonthlyBusinessDays {
+  /** 0-based month index */
+  month: number;
+  businessDays: number;
+  /** Public holidays that fall on a working weekday in that month */
+  weekdayHolidays: number;
+}
+
+/**
+ * Count business days per month: weekdays outside the country's weekend,
+ * minus public holidays (including observed/substitute days) that fall on
+ * a working day. Uses the same rules as the calculator.
+ */
+export function getMonthlyBusinessDays(
+  countryCode: string,
+  year: number
+): MonthlyBusinessDays[] {
+  const weekend = new Set(getWeekendDays(countryCode));
+  const holidayDates = new Set(
+    getHolidaysForYear(countryCode, year).map((h) => h.date)
+  );
+
+  const months: MonthlyBusinessDays[] = Array.from({ length: 12 }, (_, month) => ({
+    month,
+    businessDays: 0,
+    weekdayHolidays: 0,
+  }));
+
+  for (let d = new Date(year, 0, 1); d.getFullYear() === year; d = addDays(d, 1)) {
+    if (weekend.has(d.getDay())) continue;
+    const entry = months[d.getMonth()];
+    if (holidayDates.has(format(d, "yyyy-MM-dd"))) {
+      entry.weekdayHolidays++;
+    } else {
+      entry.businessDays++;
+    }
+  }
+
+  return months;
 }

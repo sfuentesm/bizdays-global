@@ -25,6 +25,7 @@ export function CountryPlanningGuide({
     businessDays: 10,
     countryCode,
     includeSaturdays: false,
+    locale,
   });
   const exampleStart = format(startDate, "yyyy-MM-dd");
   const exampleEnd = format(example.endDate, "yyyy-MM-dd");

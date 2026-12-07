@@ -55,6 +55,7 @@ function CalculatorForm({
           businessDays: parseInt(businessDays, 10),
           countryCode,
           includeSaturdays,
+          locale: lang,
         });
         // Rebuild summary with localized strings
         const localizedSummary = buildSummary(

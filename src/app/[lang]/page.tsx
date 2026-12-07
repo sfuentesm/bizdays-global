@@ -22,9 +22,9 @@ import {
 
 import { isValidLocale, getDictionary } from "@/lib/i18n";
 import {
-  countryNameToSlug,
-  getCountryName,
-  getSupportedCountries,
+  getCountriesForLocale,
+  getCountryPath,
+  getLocalizedCountryName,
   INDEXABLE_COUNTRY_CODES,
 } from "@/lib/countries";
 import { getAllPosts } from "@/lib/blog";
@@ -48,17 +48,14 @@ export default async function HomePage({ params }: HomePageProps) {
 
   const locale = lang as Locale;
   const dict = getDictionary(locale);
-  const countries = getSupportedCountries();
+  const countries = getCountriesForLocale(locale);
   const h = dict.home;
   const latestPosts = getAllPosts().slice(0, 3);
-  const popularCountryLinks = INDEXABLE_COUNTRY_CODES.map((code) => {
-    const name = getCountryName(code);
-    return {
-      code,
-      name,
-      href: `/${locale}/calculator/business-days/${countryNameToSlug(name)}`,
-    };
-  });
+  const popularCountryLinks = INDEXABLE_COUNTRY_CODES.map((code) => ({
+    code,
+    name: getLocalizedCountryName(code, locale),
+    href: getCountryPath(locale, code),
+  }));
 
   return (
     <>

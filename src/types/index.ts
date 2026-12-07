@@ -12,6 +12,8 @@ export type CountryCode = string;
 export interface Country {
   code: CountryCode;
   name: string;
+  /** URL slug of the country page */
+  slug?: string;
   /** Localized country name */
   localName?: string;
 }
@@ -22,6 +24,8 @@ export interface CalculatorInput {
   businessDays: number;
   countryCode: CountryCode;
   includeSaturdays: boolean;
+  /** Language for holiday names (defaults to the country's own language) */
+  locale?: Locale;
 }
 
 /** A single holiday that was skipped */
@@ -132,7 +136,9 @@ export interface Dictionary {
       holidayList: string;
       summarySkipped: string;
       summaryWeekendDays: string;
+      summaryWeekendDaysPlural: string;
       summaryHolidays: string;
+      summaryHolidaysPlural: string;
       summaryNone: string;
       summaryAnd: string;
     };
