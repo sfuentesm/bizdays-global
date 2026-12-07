@@ -309,7 +309,7 @@ export default async function HomePage({ params }: HomePageProps) {
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-600">
-                {locale === "es" ? "Acerca de BizDays Global" : "About BizDays Global"}
+                {locale === "es" ? "Quién está detrás" : "Who is behind it"}
               </p>
               <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-grey-900">
                 {locale === "es"
@@ -323,14 +323,14 @@ export default async function HomePage({ params }: HomePageProps) {
               </p>
               <p className="mt-4 text-base leading-8 text-grey-500">
                 {locale === "es"
-                  ? "Combinamos datos de festivos por país, reglas de fin de semana y páginas editoriales pensadas para ayudar a logísticas, RRHH, finanzas y legal a trabajar con más precisión y menos fricción."
-                  : "We combine country holiday data, weekend rules, and editorial content to help logistics, HR, finance, and legal teams work with more accuracy and less friction."}
+                  ? "Es un proyecto independiente desarrollado y mantenido por Sergio Fuentes, ingeniero de software. En la página «Acerca de» explicamos de dónde salen los festivos, qué versión de los datos usamos y qué limitaciones tiene el cálculo."
+                  : "It is an independent project built and maintained by Sergio Fuentes, a software engineer. The About page explains where the holiday data comes from, which data version is in use, and the limits of the calculation."}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 {[
                   locale === "es" ? "Datos por país" : "Country data",
                   locale === "es" ? "Sin registro" : "No signup",
-                  locale === "es" ? "Contenido útil" : "Useful content",
+                  locale === "es" ? "Gratis" : "Free",
                 ].map((item) => (
                   <span
                     key={item}
@@ -345,7 +345,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   href={`/${locale}/about`}
                   className="inline-flex items-center gap-2 rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-700 hover:-translate-y-px"
                 >
-                  {locale === "es" ? "Conoce la historia" : "Learn our story"}
+                  {locale === "es" ? "Sobre el proyecto y los datos" : "About the project and data"}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -354,32 +354,32 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="grid gap-4 sm:grid-cols-2">
               {[
                 {
-                  title: locale === "es" ? "Señales de confianza" : "Trust signals",
+                  title: locale === "es" ? "Datos con fuente" : "Sourced data",
                   text:
                     locale === "es"
-                      ? "Mostramos páginas editoriales, enlaces visibles y contenido de soporte para que Google y los usuarios entiendan el valor real del sitio."
-                      : "We surface editorial pages, visible links, and support content so both Google and users can understand the site's real value.",
+                      ? "Los festivos proceden de la librería de código abierto date-holidays. En los países principales enlazamos la fuente oficial con la que se han revisado."
+                      : "Holidays come from the open-source date-holidays library. For the main countries we link the official source used to review them.",
                 },
                 {
-                  title: locale === "es" ? "Pensado para B2B" : "Built for B2B",
+                  title: locale === "es" ? "Fin de semana por país" : "Weekends by country",
                   text:
                     locale === "es"
-                      ? "La herramienta está orientada a plazos, entregas, contratos y calendarios de trabajo reales, no a una demo superficial."
-                      : "The tool is aimed at deadlines, deliveries, contracts, and real work calendars, not a thin demo.",
+                      ? "No todos los países descansan sábado y domingo: en Arabia Saudí o Israel el fin de semana es viernes y sábado, y la calculadora lo tiene en cuenta."
+                      : "Not every country rests on Saturday and Sunday: in Saudi Arabia or Israel the weekend is Friday and Saturday, and the calculator accounts for it.",
                 },
                 {
-                  title: locale === "es" ? "Contenido útil" : "Useful content",
+                  title: locale === "es" ? "Plazos reales" : "Real deadlines",
                   text:
                     locale === "es"
-                      ? "Publicamos guías prácticas para búsquedas reales como días laborables, festivos y plazos de entrega."
-                      : "We publish practical guides for real searches around business days, holidays, and delivery deadlines.",
+                      ? "Entregas, preavisos, vencimientos de facturas y plazos contractuales: casos en los que un festivo mueve la fecha."
+                      : "Deliveries, notice periods, invoice due dates and contract deadlines: cases where a single holiday moves the date.",
                 },
                 {
-                  title: locale === "es" ? "Cobertura global" : "Global coverage",
+                  title: locale === "es" ? "Guías prácticas" : "Practical guides",
                   text:
                     locale === "es"
-                      ? "Más de 170 países con páginas dedicadas y festividades actualizadas para trabajar a nivel internacional."
-                      : "170+ countries with dedicated pages and updated holiday data for international work.",
+                      ? "El blog explica cálculos paso a paso, fórmulas de Excel y Google Sheets y diferencias entre países."
+                      : "The blog explains step-by-step calculations, Excel and Google Sheets formulas, and differences between countries.",
                 },
               ].map((card) => (
                 <div

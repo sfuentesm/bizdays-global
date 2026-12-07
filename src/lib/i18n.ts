@@ -23,14 +23,14 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Calculate Business Days",
         highlight: "Across 170+ Countries",
         subtitle:
-          "The free, instant tool used by logistics, HR, finance and legal teams worldwide to calculate delivery dates, exclude public holidays, and plan international deadlines with confidence.",
+          "A free calculator for delivery dates, notice periods and payment terms. Pick a country, enter a start date and a number of business days, and it skips that country's weekend and public holidays.",
         startButton: "Start Calculating",
       },
       stats: [
         { value: "170+", label: "Countries" },
-        { value: "10k+", label: "Holidays tracked" },
-        { value: "100%", label: "Free forever" },
-        { value: "<50ms", label: "Calculation speed" },
+        { value: "±365", label: "Business days per count" },
+        { value: "Free", label: "No signup" },
+        { value: "EN · ES", label: "Languages" },
       ],
       features: {
         title: "Why teams choose BizDays Global",
@@ -43,12 +43,12 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             title: "Instant calculations",
             description:
-              "Results appear in milliseconds. No server round-trips — everything runs in your browser for maximum speed and privacy.",
+              "The calculation runs in your browser, so the result appears immediately and the dates you enter are not sent to any server.",
           },
           {
-            title: "Weekend customization",
+            title: "Country weekend rules",
             description:
-              "Include or exclude Saturdays as working days. Perfect for regions where Saturday is a business day.",
+              "Each country uses its own weekly rest days — Friday and Saturday in Saudi Arabia or Israel, for example. You can also count Saturday as a working day.",
           },
           {
             title: "Bidirectional counting",
@@ -58,7 +58,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             title: "No signup required",
             description:
-              "Open the page, pick your country, and get your answer. No accounts, no subscriptions, no data collection.",
+              "Open the page, pick your country, and get your answer. No accounts and no subscriptions.",
           },
           {
             title: "Country planning pages",
@@ -90,7 +90,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       useCases: {
         title: "Built for professionals",
         subtitle:
-          "Teams across industries rely on BizDays Global for deadline accuracy.",
+          "Typical situations where counting business days instead of calendar days changes the date.",
         items: [
           {
             title: "International logistics",
@@ -125,7 +125,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             question: "How accurate is the holiday data?",
             answer:
-              "We source holiday data from the open-source date-holidays library, which aggregates government-published holiday calendars. Data is updated regularly but we recommend verifying critical dates with local authorities.",
+              "Holiday data comes from date-holidays, an open-source library maintained by its community. The site states which version it uses, and the main country pages link the official source used to review them. Regional and industry holidays may be missing, so verify critical dates with the relevant authority.",
           },
           {
             question: "Can I count business days backward?",
@@ -140,12 +140,12 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             question: "Is this calculator free to use?",
             answer:
-              "Yes, BizDays Global is completely free and always will be. No signup, no limits, no hidden features behind a paywall.",
+              "Yes. BizDays Global is free, needs no signup and has no paid features. The site is funded by advertising.",
           },
           {
             question: "Why do I need a business days calculator?",
             answer:
-              "Manual counting is error-prone, especially across borders. Missing a single holiday can delay shipments, breach contract deadlines, or cause payroll miscalculations. Automating this eliminates human error.",
+              "Manual counting is error-prone, especially across borders. Missing a single holiday can delay a shipment, push a contract deadline or shift a payment date. A calculator applies the same rules every time.",
           },
         ],
       },
@@ -163,7 +163,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       },
       cta: {
         title: "Ready to calculate?",
-        subtitle: "Scroll up and try the calculator — it takes 5 seconds.",
+        subtitle: "All you need is a start date, a number of business days and a country.",
         button: "Try the calculator",
       },
     },
@@ -447,17 +447,17 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     home: {
       hero: {
-        title: "Calcula Días Laborables",
-        highlight: "En Más de 170 Países",
+        title: "Calcula días laborables",
+        highlight: "en más de 170 países",
         subtitle:
-          "La herramienta gratuita e instantánea que usan equipos de logística, RRHH, finanzas y legal en todo el mundo para calcular fechas de entrega, excluir festivos y planificar plazos internacionales con confianza.",
+          "Una calculadora gratuita para fechas de entrega, preavisos y vencimientos de pago. Elige un país, indica la fecha de inicio y los días hábiles, y se saltan el fin de semana y los festivos de ese país.",
         startButton: "Empieza a calcular",
       },
       stats: [
         { value: "170+", label: "Países" },
-        { value: "10k+", label: "Festivos registrados" },
-        { value: "100%", label: "Gratis siempre" },
-        { value: "<50ms", label: "Velocidad de cálculo" },
+        { value: "±365", label: "Días hábiles por cálculo" },
+        { value: "Gratis", label: "Sin registro" },
+        { value: "ES · EN", label: "Idiomas" },
       ],
       features: {
         title: "Por qué los equipos eligen BizDays Global",
@@ -470,22 +470,22 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             title: "Cálculos instantáneos",
             description:
-              "Los resultados aparecen en milisegundos. Sin peticiones al servidor — todo se ejecuta en tu navegador para máxima velocidad y privacidad.",
+              "El cálculo se hace en tu navegador: el resultado aparece al momento y las fechas que introduces no se envían a ningún servidor.",
           },
           {
-            title: "Personalización de fines de semana",
+            title: "Fin de semana de cada país",
             description:
-              "Incluye o excluye sábados como días laborables. Perfecto para regiones donde el sábado es día hábil.",
+              "Cada país usa sus propios días de descanso semanal: viernes y sábado en Arabia Saudí o Israel, por ejemplo. También puedes contar el sábado como laborable.",
           },
           {
             title: "Conteo bidireccional",
             description:
-              "Cuenta hacia adelante para encontrar una fecha de entrega, o hacia atrás para encontrar un plazo de envío. Se admiten días negativos.",
+              "Cuenta hacia delante para saber cuándo llega una entrega o hacia atrás para saber cuándo hay que enviarla. Basta con introducir un número negativo.",
           },
           {
             title: "Sin registro necesario",
             description:
-              "Abre la página, selecciona tu país y obtén tu respuesta. Sin cuentas, sin suscripciones, sin recopilación de datos.",
+              "Abre la página, elige el país y tienes la respuesta. Sin cuentas ni suscripciones.",
           },
           {
             title: "Guías de planificación por país",
@@ -515,9 +515,9 @@ const dictionaries: Record<Locale, Dictionary> = {
         ],
       },
       useCases: {
-        title: "Diseñado para profesionales",
+        title: "Pensada para el trabajo diario",
         subtitle:
-          "Equipos de múltiples industrias confían en BizDays Global para la precisión de sus plazos.",
+          "Situaciones habituales en las que contar días hábiles en lugar de naturales cambia la fecha.",
         items: [
           {
             title: "Logística internacional",
@@ -552,7 +552,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             question: "¿Cómo de precisos son los datos de festivos?",
             answer:
-              "Obtenemos los datos de festivos de la librería open-source date-holidays. En cada página enlazamos fuentes oficiales de referencia y explicamos las limitaciones del calendario; recomendamos verificar fechas críticas con las autoridades locales.",
+              "Los festivos proceden de date-holidays, una librería de código abierto mantenida por su comunidad. Indicamos qué versión usamos y, en las páginas de los países principales, enlazamos la fuente oficial con la que se han revisado. Pueden faltar festivos regionales o sectoriales, así que comprueba las fechas críticas con el organismo competente.",
           },
           {
             question: "¿Puedo contar días laborables hacia atrás?",
@@ -567,12 +567,12 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             question: "¿Es gratuita esta calculadora?",
             answer:
-              "Sí, BizDays Global es completamente gratuita y siempre lo será. Sin registro, sin límites, sin funciones ocultas de pago.",
+              "Sí. BizDays Global es gratuita, no pide registro y no tiene funciones de pago. El sitio se financia con publicidad.",
           },
           {
             question: "¿Por qué necesito una calculadora de días laborables?",
             answer:
-              "El conteo manual es propenso a errores, especialmente entre países. Perder un solo festivo puede retrasar envíos, incumplir plazos contractuales o causar errores en nóminas. Automatizarlo elimina el error humano.",
+              "Contar a mano es fácil de equivocar, sobre todo entre países. Olvidar un festivo puede retrasar un envío, mover un plazo contractual o cambiar la fecha de un pago. Una calculadora aplica siempre las mismas reglas.",
           },
         ],
       },
@@ -590,7 +590,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       },
       cta: {
         title: "¿Listo para calcular?",
-        subtitle: "Sube y prueba la calculadora — solo toma 5 segundos.",
+        subtitle: "Solo necesitas una fecha de inicio, un número de días hábiles y un país.",
         button: "Probar la calculadora",
       },
     },
@@ -604,19 +604,19 @@ const dictionaries: Record<Locale, Dictionary> = {
       startCalculating: "Empieza a calcular",
     },
     calculator: {
-      title: "Calculadora de Días Laborables",
+      title: "Calculadora de días laborables",
       subtitle:
         "Calcula fechas de entrega excluyendo fines de semana y festivos a nivel mundial.",
-      startDate: "Fecha de Inicio",
-      businessDays: "Días Laborables",
+      startDate: "Fecha de inicio",
+      businessDays: "Días laborables",
       country: "País",
       countryPlaceholder: "Buscar un país...",
       includeSaturdays: "Incluir sábados como laborables",
-      calculate: "Calcular Fecha Final",
+      calculate: "Calcular fecha final",
       calculating: "Calculando...",
       result: {
         title: "Resultado",
-        endDate: "Fecha Final",
+        endDate: "Fecha final",
         summary: "Resumen",
         skippedWeekends: "Días de fin de semana omitidos",
         skippedHolidays: "Festivos omitidos",
@@ -852,7 +852,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         email: "Tu Email",
         subject: "Asunto",
         message: "Mensaje",
-        submit: "Enviar Mensaje",
+        submit: "Enviar mensaje",
         successMessage:
           "Se abrirá tu aplicación de correo con el mensaje listo para enviar. Si no se abre, escríbenos a legal@bizdaysglobal.com.",
       },

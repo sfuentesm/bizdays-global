@@ -282,3 +282,8 @@ export function getMonthlyBusinessDays(
 
   return months;
 }
+
+/** Countries whose weekend differs from Saturday–Sunday, with their rest days. */
+export function getCustomWeekendCountries(): Array<{ code: string; weekend: readonly number[] }> {
+  return Object.entries(WEEKEND_BY_COUNTRY).map(([code, weekend]) => ({ code, weekend }));
+}

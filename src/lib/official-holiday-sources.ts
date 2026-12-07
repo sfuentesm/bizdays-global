@@ -184,3 +184,8 @@ export function getOfficialHolidaySources(
     reviewedAt: source.reviewedAt,
   }));
 }
+
+/** Country codes that have reviewed official sources. */
+export function getCountriesWithOfficialSources(): string[] {
+  return Object.keys(sources);
+}

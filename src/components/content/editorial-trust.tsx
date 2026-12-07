@@ -31,7 +31,7 @@ export function EditorialTrust({ locale }: EditorialTrustProps) {
           {isSpanish ? "Conoce nuestra metodología" : "Read our methodology"}
         </Link>
         <a
-          href="https://github.com/kodiecode/date-holidays"
+          href="https://github.com/commenthol/date-holidays"
           rel="noopener noreferrer"
           target="_blank"
           className="font-semibold text-primary-700 underline underline-offset-4"

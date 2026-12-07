@@ -118,3 +118,14 @@ describe("country slugs and names", () => {
     expect(getLocalizedCountryName("DE", "es")).toBe("Alemania");
   });
 });
+
+describe("holiday data provenance", () => {
+  it("matches the installed date-holidays version", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { HOLIDAY_DATA_SOURCE } = await import("@/lib/data-source");
+    const pkg = JSON.parse(
+      readFileSync("node_modules/date-holidays/package.json", "utf-8")
+    ) as { version: string };
+    expect(HOLIDAY_DATA_SOURCE.version).toBe(pkg.version);
+  });
+});
