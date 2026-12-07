@@ -31,6 +31,7 @@ import { getAllPosts } from "@/lib/blog";
 import { CalculatorForm } from "@/components/calculator/calculator-form";
 import { HeroGlobe } from "@/components/illustrations/hero-globe";
 import type { Locale } from "@/types";
+import { AdSenseScript } from "@/components/ads/adsense-script";
 
 interface HomePageProps {
   params: Promise<{ lang: string }>;
@@ -59,6 +60,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
+      <AdSenseScript />
       {/* ── Hero ── */}
       <section className="relative overflow-hidden bg-gradient-to-br from-grey-950 via-primary-950 to-primary-800">
         {/* Dot-grid world-map pattern */}

@@ -10,6 +10,9 @@ import { isValidLocale } from "@/lib/i18n";
 import { getPostBySlug, getAllPostSlugs } from "@/lib/blog";
 import { locales } from "@/lib/i18n";
 import type { Locale } from "@/types";
+import { AdSenseScript } from "@/components/ads/adsense-script";
+import { AdSlot } from "@/components/ads/ad-slot";
+import { AD_SLOTS } from "@/lib/ads";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com";
@@ -110,6 +113,7 @@ export default async function BlogArticlePage({
 
   return (
     <>
+      <AdSenseScript />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -190,6 +194,12 @@ export default async function BlogArticlePage({
             [&_.related-links]:my-8 [&_.related-links]:rounded-2xl [&_.related-links]:border [&_.related-links]:border-grey-100 [&_.related-links]:bg-grey-50 [&_.related-links]:px-5 [&_.related-links]:py-4
             [&_.related-links_p]:my-0 [&_.related-links_strong]:text-grey-900"
           dangerouslySetInnerHTML={{ __html: post.body[locale] }}
+        />
+
+        <AdSlot
+          slot={AD_SLOTS.article}
+          label={locale === "es" ? "Publicidad" : "Advertisement"}
+          className="mt-12"
         />
 
         {/* CTA */}

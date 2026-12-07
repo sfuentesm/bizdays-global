@@ -7,6 +7,7 @@ import { Globe } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/types";
+import { PrivacySettingsLink } from "@/components/consent/privacy-settings-link";
 
 interface FooterProps {
   dict: Dictionary["common"]["footer"];
@@ -89,6 +90,13 @@ function Footer({ dict, lang }: FooterProps) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <PrivacySettingsLink
+                  label={dict.links.privacySettings}
+                  fallbackHref={`/${lang}/legal/cookie-policy`}
+                  className="text-sm text-grey-400 hover:text-grey-700 transition-colors"
+                />
+              </li>
             </ul>
           </div>
 

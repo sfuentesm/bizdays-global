@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getDefaultConsentScript } from "@/lib/consent";
 import { headers } from "next/headers";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/400-italic.css";
@@ -89,10 +88,6 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <head>
-        {/* Google Consent Mode v2 — MUST be first, before any Google tags */}
-        <script
-          dangerouslySetInnerHTML={{ __html: getDefaultConsentScript() }}
-        />
         {/* Google AdSense verification */}
         <meta name="google-adsense-account" content="ca-pub-6215000381628193" />
         {/* PWA Manifest */}

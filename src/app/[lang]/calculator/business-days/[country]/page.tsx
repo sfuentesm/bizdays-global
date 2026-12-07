@@ -20,6 +20,9 @@ import {
 import { getHolidaysForYear } from "@/lib/business-days";
 import { CalculatorForm } from "@/components/calculator/calculator-form";
 import type { Locale } from "@/types";
+import { AdSenseScript } from "@/components/ads/adsense-script";
+import { AdSlot } from "@/components/ads/ad-slot";
+import { AD_SLOTS } from "@/lib/ads";
 import { EditorialTrust } from "@/components/content/editorial-trust";
 import { CountryPlanningGuide } from "@/components/content/country-planning-guide";
 import { OfficialSources } from "@/components/content/official-sources";
@@ -150,8 +153,11 @@ export default async function CountryCalculatorPage({
     ],
   };
 
+  const indexable = isIndexableCountryCode(countryData.code);
+
   return (
     <>
+      {indexable && <AdSenseScript />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -290,6 +296,13 @@ export default async function CountryCalculatorPage({
             : `Technical calendar source: date-holidays. The site owner has reviewed the ${holidays.length} records shown against the listed reference sources. Calendars can vary by region or industry and change at short notice; for critical decisions, confirm dates with the relevant local authority.`}
         </p>
       </section>
+
+      {indexable && (
+        <AdSlot
+          slot={AD_SLOTS.country}
+          label={locale === "es" ? "Publicidad" : "Advertisement"}
+        />
+      )}
 
       <EditorialTrust locale={locale} />
 

@@ -8,6 +8,7 @@ import { ArrowRight, Calendar, Clock, Tag } from "lucide-react";
 import { isValidLocale, getDictionary } from "@/lib/i18n";
 import { getAllPosts } from "@/lib/blog";
 import type { Locale } from "@/types";
+import { AdSenseScript } from "@/components/ads/adsense-script";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bizdaysglobal.com";
@@ -72,6 +73,7 @@ export default async function BlogPage({
 
   return (
     <div className="bg-white">
+      <AdSenseScript />
       {/* Hero */}
       <section className="bg-gradient-to-b from-primary-950 via-primary-900 to-primary-800 py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">

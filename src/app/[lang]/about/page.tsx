@@ -5,6 +5,7 @@ import { ArrowRight, CalendarDays, Globe, ShieldCheck, Sparkles } from "lucide-r
 
 import { isValidLocale } from "@/lib/i18n";
 import type { Locale } from "@/types";
+import { AdSenseScript } from "@/components/ads/adsense-script";
 import { EditorialTrust } from "@/components/content/editorial-trust";
 
 const SITE_URL =
@@ -91,6 +92,7 @@ export default async function AboutPage({ params }: PageProps) {
 
   return (
     <div className="bg-white">
+      <AdSenseScript />
       <section className="bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-200/80">

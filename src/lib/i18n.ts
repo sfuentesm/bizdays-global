@@ -176,21 +176,6 @@ const dictionaries: Record<Locale, Dictionary> = {
       about: "About",
       startCalculating: "Start Calculating",
     },
-    cookieConsent: {
-      title: "We value your privacy",
-      description: "We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies. You can customize your preferences or reject non-essential cookies.",
-      acceptAll: "Accept All",
-      rejectAll: "Reject All",
-      customize: "Customize",
-      save: "Save Preferences",
-      necessary: "Strictly Necessary",
-      necessaryDesc: "These cookies are essential for the website to function properly and cannot be disabled.",
-      analytics: "Analytics",
-      analyticsDesc: "These cookies help us understand how visitors interact with the website by collecting anonymous information.",
-      advertising: "Advertising",
-      advertisingDesc: "These cookies are used to deliver personalized advertisements and measure the effectiveness of ad campaigns.",
-      moreInfo: "Read our Cookie Policy",
-    },
     calculator: {
       title: "Business Days Calculator",
       subtitle:
@@ -220,8 +205,6 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     common: {
       advertisement: "Advertisement",
-      affiliateDisclaimer:
-        "We may earn a commission from partner links at no extra cost to you.",
       footer: {
         tagline: "The free business days calculator for global teams.",
         disclaimer:
@@ -232,6 +215,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           cookies: "Cookie Policy",
           legal: "Legal Notice",
           contact: "Contact",
+          privacySettings: "Privacy settings",
         },
       },
     },
@@ -240,7 +224,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Privacy Policy",
         description:
           "Privacy Policy of BizDays Global. Learn how we collect, use, and protect your personal data.",
-        lastUpdated: "Last updated: 11/02/2026",
+        lastUpdated: "Last updated: 07/12/2026",
         sections: [
           {
             heading: "1. Data Controller",
@@ -250,27 +234,27 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             heading: "2. Data We Collect",
             content:
-              "We may collect the following types of information:\n\n• **Usage data**: Pages visited, time spent, browser type, device type, referring URL, and IP address (anonymized where possible).\n• **Cookies and similar technologies**: See our Cookie Policy for details.\n• **Contact information**: If you contact us via our contact form, we collect your name, email address, and message content.\n\nWe do NOT collect sensitive personal data. We do NOT require account creation.",
+              "We may collect the following types of information:\n\n• **Technical data**: IP address, browser, device type and the pages requested, recorded in our hosting provider's server logs for security and operation.\n• **Advertising data**: Google AdSense and its partners may use cookies or similar identifiers to serve and measure ads. In the European Economic Area, the United Kingdom and Switzerland this only happens according to the choices you make in the consent message.\n• **Contact information**: If you write to us (the contact form opens your email app), we receive your name, email address and message.\n\nThe calculator runs in your browser: the dates and countries you enter are not sent to our servers. We do not collect sensitive personal data and do not require an account.",
           },
           {
             heading: "3. Purpose of Data Processing",
             content:
-              "We process your data for the following purposes:\n\n• **Service provision**: To operate and improve BizDays Global.\n• **Analytics**: To understand how users interact with our website (using Google Analytics or similar services).\n• **Advertising**: To display relevant advertisements through Google AdSense.\n• **Communication**: To respond to your inquiries via the contact form.\n• **Legal compliance**: To comply with applicable legal obligations.",
+              "We process your data for the following purposes:\n\n• **Service provision and security**: To operate BizDays Global and protect it against abuse.\n• **Advertising**: To display advertisements through Google AdSense. In the European Economic Area, the United Kingdom and Switzerland, personalised ads are only shown with your consent.\n• **Communication**: To respond to your messages.\n• **Legal compliance**: To comply with applicable legal obligations.",
           },
           {
             heading: "4. Legal Basis (GDPR)",
             content:
-              "We process your personal data based on:\n\n• **Legitimate interest** (Art. 6(1)(f) GDPR): For analytics and service improvement.\n• **Consent** (Art. 6(1)(a) GDPR): For non-essential cookies and advertising.\n• **Contractual necessity** (Art. 6(1)(b) GDPR): To respond to contact requests.",
+              "We process your personal data based on:\n\n• **Consent** (Art. 6(1)(a) GDPR): For advertising cookies and personalised advertising, collected through Google's consent management platform.\n• **Legitimate interest** (Art. 6(1)(f) GDPR): For the server logs needed to keep the website secure, and to answer the messages you send us.",
           },
           {
             heading: "5. Third-Party Services",
             content:
-              "We use the following third-party services that may process your data:\n\n• **Google Analytics**: Website traffic analysis. [Google Privacy Policy](https://policies.google.com/privacy)\n• **Google AdSense**: Personalized advertising. [Google Ad Settings](https://adssettings.google.com)\n• **Vercel**: Website hosting. [Vercel Privacy Policy](https://vercel.com/legal/privacy-policy)\n\nThese services may transfer data outside the EU/EEA. Appropriate safeguards are in place (Standard Contractual Clauses).",
+              "We use the following third-party services that may process your data:\n\n• **Google AdSense** (Google Ireland Limited and Google LLC): Advertising and the consent message shown to visitors from the European Economic Area, the United Kingdom and Switzerland. [How Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites)\n• **Vercel**: Website hosting. [Vercel Privacy Policy](https://vercel.com/legal/privacy-policy)\n\nThese services may transfer data outside the EU/EEA. Appropriate safeguards apply (Standard Contractual Clauses or the EU–US Data Privacy Framework).",
           },
           {
             heading: "6. Data Retention",
             content:
-              "We retain your data only for as long as necessary:\n\n• **Analytics data**: 26 months (Google Analytics default).\n• **Contact form data**: Until your inquiry is resolved, plus up to 12 months for reference.\n• **Server logs**: Up to 30 days.",
+              "We retain your data only for as long as necessary:\n\n• **Consent choices**: Stored by Google's consent platform on your device; you can change them at any time with the “Privacy settings” link in the footer.\n• **Contact messages**: Until your inquiry is resolved, plus up to 12 months for reference.\n• **Server logs**: According to our hosting provider's retention periods (typically a few days to 30 days).",
           },
           {
             heading: "7. Your Rights",
@@ -298,7 +282,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Terms of Service",
         description:
           "Terms of Service of BizDays Global. Read the conditions for using our business days calculator.",
-        lastUpdated: "Last updated: 11/02/2026",
+        lastUpdated: "Last updated: 07/12/2026",
         sections: [
           {
             heading: "1. Acceptance of Terms",
@@ -333,7 +317,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             heading: "7. Third-Party Links and Advertising",
             content:
-              "The Service may contain links to third-party websites and display advertisements (including Google AdSense and affiliate partner links). We are not responsible for the content, privacy practices, or terms of third-party sites. Clicking on advertisements or affiliate links may result in cookies being placed on your device by third parties.",
+              "The Service may contain links to third-party websites and display advertisements served by Google AdSense. We are not responsible for the content, privacy practices, or terms of third-party sites. Advertising cookies are only used as described in our Cookie Policy.",
           },
           {
             heading: "8. Modifications",
@@ -356,7 +340,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Cookie Policy",
         description:
           "Cookie Policy of BizDays Global. Learn what cookies we use and how to manage them.",
-        lastUpdated: "Last updated: 11/02/2026",
+        lastUpdated: "Last updated: 07/12/2026",
         sections: [
           {
             heading: "1. What Are Cookies?",
@@ -366,22 +350,22 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             heading: "2. Cookies We Use",
             content:
-              "BizDays Global uses the following types of cookies:\n\n**Essential cookies:**\n• Session management and locale preference. These are strictly necessary for the website to function.\n\n**Analytics cookies:**\n• Google Analytics (_ga, _gid, _gat): Used to understand user behavior and improve the Service. Data is anonymized.\n\n**Advertising cookies:**\n• Google AdSense: Used to display personalized advertisements based on your browsing history. These cookies are set by Google and its advertising partners.\n\n**Third-party cookies:**\n• Affiliate partners may set cookies when you click on affiliate links to track referrals.",
+              "BizDays Global uses the following types of cookies and similar technologies:\n\n**Strictly necessary:**\n• Technical storage needed to deliver the pages and remember your consent choices. These do not require consent.\n\n**Advertising (Google AdSense):**\n• Google and its advertising partners may set cookies or use similar identifiers to show ads, limit how often you see them and measure their performance. In the European Economic Area, the United Kingdom and Switzerland they are only used according to your choices in the consent message. More information: [How Google uses cookies in advertising](https://policies.google.com/technologies/ads).\n\nWe do not use analytics cookies.",
           },
           {
             heading: "3. Cookie Consent",
             content:
-              "When you first visit BizDays Global, we will ask for your consent before placing non-essential cookies. You can change your preferences at any time through our cookie settings panel.\n\nEssential cookies do not require consent as they are necessary for the website to function.",
+              "Visitors from the European Economic Area, the United Kingdom and Switzerland see a consent message provided by Google's consent management platform, certified under the IAB Transparency and Consent Framework. No advertising cookies are used before you make a choice.\n\nYou can review or withdraw your consent at any time with the “Privacy settings” link in the footer of every page.",
           },
           {
             heading: "4. Managing Cookies",
             content:
-              "You can manage cookies through:\n\n• **Our cookie settings**: Use the cookie preferences panel on our website.\n• **Browser settings**: Most browsers allow you to block or delete cookies. Refer to your browser's help documentation.\n• **Google Ad Settings**: Manage ad personalization at [adssettings.google.com](https://adssettings.google.com).\n• **Network Advertising Initiative**: Opt out at [optout.networkadvertising.org](https://optout.networkadvertising.org).\n\nNote: Blocking cookies may affect the functionality of the website.",
+              "You can manage cookies through:\n\n• **Privacy settings**: Use the “Privacy settings” link in the footer to reopen the consent message.\n• **Browser settings**: Most browsers allow you to block or delete cookies. Refer to your browser's help documentation.\n• **Google ad settings**: Manage ad personalisation at [myadcenter.google.com](https://myadcenter.google.com).\n\nNote: blocking cookies does not prevent you from using the calculator.",
           },
           {
             heading: "5. Cookie Duration",
             content:
-              "• **Session cookies**: Deleted when you close your browser.\n• **Persistent cookies**: Remain on your device for a set period (typically 1-24 months) or until manually deleted.\n• **Google Analytics cookies**: Up to 26 months.",
+              "• **Session cookies**: Deleted when you close your browser.\n• **Persistent cookies**: Remain on your device for a set period or until you delete them. The duration of advertising cookies is set by Google and its partners and is listed in the consent message.",
           },
           {
             heading: "6. Changes to This Policy",
@@ -399,7 +383,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Legal Notice",
         description:
           "Legal Notice (Aviso Legal) of BizDays Global. Website ownership and legal information.",
-        lastUpdated: "Last updated: 11/02/2026",
+        lastUpdated: "Last updated: 07/12/2026",
         sections: [
           {
             heading: "1. Website Owner",
@@ -409,7 +393,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             heading: "2. Purpose of the Website",
             content:
-              "BizDays Global is an informational website that provides an online business days calculator tool. The website is monetized through online advertising (Google AdSense) and affiliate marketing programs.",
+              "BizDays Global is an informational website that provides a free online business days calculator and guides about working days and public holidays. The website is funded through online advertising (Google AdSense).",
           },
           {
             heading: "3. Intellectual Property",
@@ -442,7 +426,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         message: "Message",
         submit: "Send Message",
         successMessage:
-          "Thank you! Your message has been sent. We'll get back to you within 48 hours.",
+          "Your email app should open with the message ready to send. If it doesn't, write to legal@bizdaysglobal.com.",
       },
       info: {
         title: "Other Ways to Reach Us",
@@ -619,21 +603,6 @@ const dictionaries: Record<Locale, Dictionary> = {
       about: "Acerca de",
       startCalculating: "Empieza a calcular",
     },
-    cookieConsent: {
-      title: "Valoramos tu privacidad",
-      description: "Utilizamos cookies para mejorar tu experiencia de navegación, mostrar anuncios o contenido personalizado y analizar nuestro tráfico. Al hacer clic en \"Aceptar todo\", consientes el uso de cookies. Puedes personalizar tus preferencias o rechazar las cookies no esenciales.",
-      acceptAll: "Aceptar todo",
-      rejectAll: "Rechazar todo",
-      customize: "Personalizar",
-      save: "Guardar preferencias",
-      necessary: "Estrictamente necesarias",
-      necessaryDesc: "Estas cookies son esenciales para el correcto funcionamiento del sitio web y no se pueden desactivar.",
-      analytics: "Analíticas",
-      analyticsDesc: "Estas cookies nos ayudan a entender cómo los visitantes interactúan con el sitio web recopilando información anónima.",
-      advertising: "Publicidad",
-      advertisingDesc: "Estas cookies se utilizan para mostrar anuncios personalizados y medir la efectividad de las campañas publicitarias.",
-      moreInfo: "Leer nuestra Política de Cookies",
-    },
     calculator: {
       title: "Calculadora de Días Laborables",
       subtitle:
@@ -663,8 +632,6 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     common: {
       advertisement: "Publicidad",
-      affiliateDisclaimer:
-        "Podemos recibir una comisión de enlaces de socios sin coste adicional para ti.",
       footer: {
         tagline:
           "La calculadora gratuita de días laborables para equipos globales.",
@@ -676,6 +643,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           cookies: "Política de Cookies",
           legal: "Aviso Legal",
           contact: "Contacto",
+          privacySettings: "Configuración de privacidad",
         },
       },
     },
@@ -684,7 +652,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Política de Privacidad",
         description:
           "Política de Privacidad de BizDays Global. Conoce cómo recogemos, usamos y protegemos tus datos personales.",
-        lastUpdated: "Última actualización: 11/02/2026",
+        lastUpdated: "Última actualización: 07/12/2026",
         sections: [
           {
             heading: "1. Responsable del Tratamiento",
@@ -694,27 +662,27 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             heading: "2. Datos que Recopilamos",
             content:
-              "Podemos recopilar los siguientes tipos de información:\n\n• **Datos de uso**: Páginas visitadas, tiempo de permanencia, tipo de navegador, tipo de dispositivo, URL de referencia y dirección IP (anonimizada cuando sea posible).\n• **Cookies y tecnologías similares**: Consulta nuestra Política de Cookies para más detalles.\n• **Información de contacto**: Si nos contactas a través del formulario, recopilamos tu nombre, dirección de correo electrónico y contenido del mensaje.\n\nNO recopilamos datos personales sensibles. NO requerimos creación de cuenta.",
+              "Podemos recopilar los siguientes tipos de información:\n\n• **Datos técnicos**: dirección IP, navegador, tipo de dispositivo y páginas solicitadas, que quedan en los registros del servidor de nuestro proveedor de alojamiento por motivos de seguridad y funcionamiento.\n• **Datos publicitarios**: Google AdSense y sus socios pueden usar cookies o identificadores similares para mostrar y medir anuncios. En el Espacio Económico Europeo, el Reino Unido y Suiza, solo lo hacen según lo que elijas en el mensaje de consentimiento.\n• **Información de contacto**: si nos escribes (el formulario abre tu aplicación de correo), recibimos tu nombre, tu email y tu mensaje.\n\nLa calculadora funciona en tu navegador: las fechas y los países que introduces no se envían a nuestros servidores. No recopilamos datos sensibles ni pedimos crear una cuenta.",
           },
           {
             heading: "3. Finalidad del Tratamiento",
             content:
-              "Tratamos tus datos con las siguientes finalidades:\n\n• **Prestación del servicio**: Para operar y mejorar BizDays Global.\n• **Análisis**: Para entender cómo los usuarios interactúan con nuestra web (usando Google Analytics o servicios similares).\n• **Publicidad**: Para mostrar anuncios relevantes a través de Google AdSense.\n• **Comunicación**: Para responder a tus consultas a través del formulario de contacto.\n• **Cumplimiento legal**: Para cumplir con las obligaciones legales aplicables.",
+              "Tratamos tus datos con las siguientes finalidades:\n\n• **Prestación del servicio y seguridad**: para que BizDays Global funcione y protegerlo frente a abusos.\n• **Publicidad**: para mostrar anuncios a través de Google AdSense. En el Espacio Económico Europeo, el Reino Unido y Suiza, los anuncios personalizados solo se muestran si das tu consentimiento.\n• **Comunicación**: para responder a tus mensajes.\n• **Cumplimiento legal**: para cumplir las obligaciones legales aplicables.",
           },
           {
             heading: "4. Base Legal (RGPD)",
             content:
-              "Tratamos tus datos personales sobre la base de:\n\n• **Interés legítimo** (Art. 6(1)(f) RGPD): Para análisis y mejora del servicio.\n• **Consentimiento** (Art. 6(1)(a) RGPD): Para cookies no esenciales y publicidad.\n• **Necesidad contractual** (Art. 6(1)(b) RGPD): Para responder a solicitudes de contacto.",
+              "Tratamos tus datos personales sobre la base de:\n\n• **Consentimiento** (art. 6.1.a RGPD): para las cookies publicitarias y la publicidad personalizada, recogido mediante la plataforma de gestión del consentimiento de Google.\n• **Interés legítimo** (art. 6.1.f RGPD): para los registros del servidor necesarios para la seguridad del sitio y para responder a los mensajes que nos envíes.",
           },
           {
             heading: "5. Servicios de Terceros",
             content:
-              "Utilizamos los siguientes servicios de terceros que pueden procesar tus datos:\n\n• **Google Analytics**: Análisis de tráfico web. [Política de Privacidad de Google](https://policies.google.com/privacy)\n• **Google AdSense**: Publicidad personalizada. [Configuración de anuncios de Google](https://adssettings.google.com)\n• **Vercel**: Alojamiento web. [Política de Privacidad de Vercel](https://vercel.com/legal/privacy-policy)\n\nEstos servicios pueden transferir datos fuera de la UE/EEE. Se aplican las salvaguardas apropiadas (Cláusulas Contractuales Tipo).",
+              "Utilizamos los siguientes servicios de terceros que pueden tratar tus datos:\n\n• **Google AdSense** (Google Ireland Limited y Google LLC): publicidad y mensaje de consentimiento para visitantes del Espacio Económico Europeo, el Reino Unido y Suiza. [Cómo usa Google la información de los sitios que utilizan sus servicios](https://policies.google.com/technologies/partner-sites?hl=es)\n• **Vercel**: alojamiento web. [Política de Privacidad de Vercel](https://vercel.com/legal/privacy-policy)\n\nEstos servicios pueden transferir datos fuera de la UE/EEE. Se aplican las garantías adecuadas (Cláusulas Contractuales Tipo o Marco de Privacidad de Datos UE-EE. UU.).",
           },
           {
             heading: "6. Conservación de Datos",
             content:
-              "Conservamos tus datos solo durante el tiempo necesario:\n\n• **Datos de análisis**: 26 meses (por defecto de Google Analytics).\n• **Datos del formulario de contacto**: Hasta la resolución de tu consulta, más hasta 12 meses de referencia.\n• **Registros del servidor**: Hasta 30 días.",
+              "Conservamos tus datos solo durante el tiempo necesario:\n\n• **Preferencias de consentimiento**: las guarda en tu dispositivo la plataforma de consentimiento de Google; puedes cambiarlas cuando quieras desde el enlace «Configuración de privacidad» del pie de página.\n• **Mensajes de contacto**: hasta resolver tu consulta y, como máximo, 12 meses más como referencia.\n• **Registros del servidor**: según los plazos de nuestro proveedor de alojamiento (normalmente entre unos días y 30 días).",
           },
           {
             heading: "7. Tus Derechos",
@@ -742,7 +710,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Términos del Servicio",
         description:
           "Términos del Servicio de BizDays Global. Lee las condiciones de uso de nuestra calculadora de días laborables.",
-        lastUpdated: "Última actualización: 11/02/2026",
+        lastUpdated: "Última actualización: 07/12/2026",
         sections: [
           {
             heading: "1. Aceptación de los Términos",
@@ -777,7 +745,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             heading: "7. Enlaces de Terceros y Publicidad",
             content:
-              "El Servicio puede contener enlaces a sitios web de terceros y mostrar publicidad (incluyendo Google AdSense y enlaces de socios afiliados). No somos responsables del contenido, prácticas de privacidad o términos de sitios de terceros.",
+              "El Servicio puede contener enlaces a sitios web de terceros y mostrar anuncios servidos por Google AdSense. No somos responsables del contenido, las prácticas de privacidad ni las condiciones de sitios de terceros. Las cookies publicitarias solo se usan como se describe en nuestra Política de Cookies.",
           },
           {
             heading: "8. Modificaciones",
@@ -800,7 +768,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Política de Cookies",
         description:
           "Política de Cookies de BizDays Global. Conoce qué cookies usamos y cómo gestionarlas.",
-        lastUpdated: "Última actualización: 11/02/2026",
+        lastUpdated: "Última actualización: 07/12/2026",
         sections: [
           {
             heading: "1. ¿Qué son las Cookies?",
@@ -810,22 +778,22 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             heading: "2. Cookies que Utilizamos",
             content:
-              "BizDays Global utiliza los siguientes tipos de cookies:\n\n**Cookies esenciales:**\n• Gestión de sesión y preferencia de idioma. Son estrictamente necesarias para el funcionamiento del sitio.\n\n**Cookies de análisis:**\n• Google Analytics (_ga, _gid, _gat): Utilizadas para entender el comportamiento de los usuarios y mejorar el Servicio. Los datos se anonimizan.\n\n**Cookies de publicidad:**\n• Google AdSense: Utilizadas para mostrar anuncios personalizados basados en tu historial de navegación. Estas cookies son establecidas por Google y sus socios publicitarios.\n\n**Cookies de terceros:**\n• Los socios afiliados pueden establecer cookies cuando haces clic en los enlaces de afiliados para rastrear las referencias.",
+              "BizDays Global utiliza los siguientes tipos de cookies y tecnologías similares:\n\n**Estrictamente necesarias:**\n• Almacenamiento técnico necesario para servir las páginas y recordar tus preferencias de consentimiento. No requieren consentimiento.\n\n**Publicidad (Google AdSense):**\n• Google y sus socios publicitarios pueden instalar cookies o usar identificadores similares para mostrar anuncios, limitar cuántas veces ves cada uno y medir su rendimiento. En el Espacio Económico Europeo, el Reino Unido y Suiza solo se usan según lo que elijas en el mensaje de consentimiento. Más información: [Cómo utiliza Google las cookies en la publicidad](https://policies.google.com/technologies/ads?hl=es).\n\nNo utilizamos cookies de analítica.",
           },
           {
             heading: "3. Consentimiento de Cookies",
             content:
-              "Cuando visitas BizDays Global por primera vez, te pediremos tu consentimiento antes de colocar cookies no esenciales. Puedes cambiar tus preferencias en cualquier momento a través de nuestro panel de configuración de cookies.\n\nLas cookies esenciales no requieren consentimiento ya que son necesarias para el funcionamiento del sitio web.",
+              "Si nos visitas desde el Espacio Económico Europeo, el Reino Unido o Suiza, verás un mensaje de consentimiento de la plataforma de gestión del consentimiento de Google, certificada en el Marco de Transparencia y Consentimiento de IAB (TCF). No se usan cookies publicitarias hasta que eliges.\n\nPuedes revisar o retirar tu consentimiento en cualquier momento desde el enlace «Configuración de privacidad» del pie de cada página.",
           },
           {
             heading: "4. Gestión de Cookies",
             content:
-              "Puedes gestionar las cookies a través de:\n\n• **Nuestra configuración de cookies**: Usa el panel de preferencias de cookies en nuestro sitio.\n• **Configuración del navegador**: La mayoría de los navegadores permiten bloquear o eliminar cookies.\n• **Configuración de anuncios de Google**: Gestiona la personalización en [adssettings.google.com](https://adssettings.google.com).\n\nNota: Bloquear las cookies puede afectar al funcionamiento del sitio web.",
+              "Puedes gestionar las cookies a través de:\n\n• **Configuración de privacidad**: usa el enlace «Configuración de privacidad» del pie de página para volver a abrir el mensaje de consentimiento.\n• **Configuración del navegador**: la mayoría de navegadores permiten bloquear o eliminar cookies.\n• **Configuración de anuncios de Google**: gestiona la personalización en [myadcenter.google.com](https://myadcenter.google.com).\n\nBloquear las cookies no impide usar la calculadora.",
           },
           {
             heading: "5. Duración de las Cookies",
             content:
-              "• **Cookies de sesión**: Se eliminan al cerrar el navegador.\n• **Cookies persistentes**: Permanecen en tu dispositivo durante un período determinado (normalmente 1-24 meses) o hasta que se eliminen manualmente.\n• **Cookies de Google Analytics**: Hasta 26 meses.",
+              "• **Cookies de sesión**: se eliminan al cerrar el navegador.\n• **Cookies persistentes**: permanecen en tu dispositivo durante un periodo determinado o hasta que las borres. La duración de las cookies publicitarias la fijan Google y sus socios y figura en el mensaje de consentimiento.",
           },
           {
             heading: "6. Cambios en esta Política",
@@ -843,7 +811,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         title: "Aviso Legal",
         description:
           "Aviso Legal de BizDays Global. Información sobre la titularidad del sitio web e información legal.",
-        lastUpdated: "Última actualización: 11/02/2026",
+        lastUpdated: "Última actualización: 07/12/2026",
         sections: [
           {
             heading: "1. Titular del Sitio Web",
@@ -853,7 +821,7 @@ const dictionaries: Record<Locale, Dictionary> = {
           {
             heading: "2. Objeto del Sitio Web",
             content:
-              "BizDays Global es un sitio web informativo que proporciona una herramienta de cálculo de días laborables online. El sitio web se monetiza mediante publicidad online (Google AdSense) y programas de marketing de afiliación.",
+              "BizDays Global es un sitio web informativo que ofrece una calculadora gratuita de días laborables y guías sobre días hábiles y festivos. El sitio se financia mediante publicidad online (Google AdSense).",
           },
           {
             heading: "3. Propiedad Intelectual",
@@ -886,7 +854,7 @@ const dictionaries: Record<Locale, Dictionary> = {
         message: "Mensaje",
         submit: "Enviar Mensaje",
         successMessage:
-          "¡Gracias! Tu mensaje ha sido enviado. Te responderemos en un plazo de 48 horas.",
+          "Se abrirá tu aplicación de correo con el mensaje listo para enviar. Si no se abre, escríbenos a legal@bizdaysglobal.com.",
       },
       info: {
         title: "Otras Formas de Contactarnos",
