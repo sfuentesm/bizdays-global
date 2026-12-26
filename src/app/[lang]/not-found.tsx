@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Home, ArrowLeft, Calculator } from "lucide-react";
+import { Home } from "lucide-react";
 
 /* ────────────────────────────────────────────
    404 Not Found — Global fallback page
@@ -10,7 +10,7 @@ import { Home, ArrowLeft, Calculator } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-grey-50 to-white px-4 text-center">
+    <div className="flex min-h-[70vh] flex-col items-center justify-center bg-gradient-to-b from-grey-50 to-white px-4 text-center">
       {/* Logo */}
       <Link href="/en" className="group mb-8 flex items-center gap-2.5">
         <Image
@@ -66,6 +66,6 @@ export default function NotFound() {
       <p className="mt-12 text-xs text-grey-300">
         © {new Date().getFullYear()} BizDays Global
       </p>
-    </main>
+    </div>
   );
 }

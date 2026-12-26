@@ -29,8 +29,7 @@ import {
   getMonthlyBusinessDays,
   getWeekendDays,
 } from "@/lib/business-days";
-import { getPostBySlug } from "@/lib/blog";
-import type { BlogPost } from "@/types/blog";
+import { COUNTRY_GUIDES } from "@/lib/country-guides";
 import { getCountryProfile } from "@/lib/country-profiles";
 import { getOfficialHolidaySources } from "@/lib/official-holiday-sources";
 import { formatWeekend } from "@/lib/date-format";
@@ -82,18 +81,17 @@ function hasCustomWeekend(code: string): boolean {
 }
 
 /** Blog guides linked from a country page, most specific first. */
-function getRelatedGuides(code: string): BlogPost[] {
-  const slugs = [
+function getRelatedGuides(code: string): Array<{ slug: string; title: Record<Locale, string> }> {
+  return [
     code === "ES" ? "spain-business-days-legal-deadlines" : null,
     hasCustomWeekend(code) ? "friday-saturday-weekend-countries" : null,
     "business-days-in-2027",
     "how-to-calculate-business-days-between-two-dates",
     "business-days-in-excel-and-google-sheets",
-  ].filter((slug): slug is string => Boolean(slug));
-  return slugs
-    .map((slug) => getPostBySlug(slug))
-    .filter((post): post is BlogPost => Boolean(post))
-    .slice(0, 4);
+  ]
+    .filter((slug): slug is string => Boolean(slug))
+    .slice(0, 4)
+    .map((slug) => ({ slug, title: COUNTRY_GUIDES[slug] }));
 }
 
 export default async function CountryCalculatorPage({ params }: CountryPageProps) {

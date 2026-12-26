@@ -51,7 +51,13 @@ function getEffectiveWeekend(countryCode: string, includeSaturdays: boolean): Se
   return weekend;
 }
 
+const holidaysInstances = new Map<string, Holidays>();
+
+/** One date-holidays instance per country and locale (they are read-only after setup). */
 function createHolidays(countryCode: string, locale?: Locale): Holidays {
+  const key = `${countryCode.toUpperCase()}|${locale ?? ""}`;
+  const cached = holidaysInstances.get(key);
+  if (cached) return cached;
   const holidays = locale
     ? new Holidays(countryCode.toUpperCase(), { languages: [locale] })
     : new Holidays(countryCode.toUpperCase());
@@ -60,8 +66,21 @@ function createHolidays(countryCode: string, locale?: Locale): Holidays {
   // e.g. New York. We work with calendar dates, so treat every date as local
   // (documented behaviour of setTimezone(undefined)).
   holidays.setTimezone(undefined as unknown as string);
+  holidaysInstances.set(key, holidays);
   return holidays;
 }
+
+/** Memoize a pure computation by key (results are treated as read-only). */
+function memoize<T>(cache: Map<string, T>, key: string, compute: () => T): T {
+  const hit = cache.get(key);
+  if (hit !== undefined) return hit;
+  const value = compute();
+  cache.set(key, value);
+  return value;
+}
+
+const holidaysForYearCache = new Map<string, PublicHoliday[]>();
+const monthlyCache = new Map<string, MonthlyBusinessDays[]>();
 
 /**
  * Check if a given date is a public holiday for the specified country.
@@ -230,6 +249,16 @@ export function getHolidaysForYear(
   year: number,
   locale?: Locale
 ): PublicHoliday[] {
+  return memoize(holidaysForYearCache, `${countryCode.toUpperCase()}|${year}|${locale ?? ""}`, () =>
+    computeHolidaysForYear(countryCode, year, locale)
+  );
+}
+
+function computeHolidaysForYear(
+  countryCode: string,
+  year: number,
+  locale?: Locale
+): PublicHoliday[] {
   const holidays = createHolidays(countryCode, locale);
   const weekend = new Set(getWeekendDays(countryCode));
 
@@ -266,6 +295,12 @@ export function getMonthlyBusinessDays(
   countryCode: string,
   year: number
 ): MonthlyBusinessDays[] {
+  return memoize(monthlyCache, `${countryCode.toUpperCase()}|${year}`, () =>
+    computeMonthlyBusinessDays(countryCode, year)
+  );
+}
+
+function computeMonthlyBusinessDays(countryCode: string, year: number): MonthlyBusinessDays[] {
   const weekend = new Set(getWeekendDays(countryCode));
   // Same holiday check as the calculator, so multi-day holidays
   // (e.g. Eid spanning several days) are counted consistently.

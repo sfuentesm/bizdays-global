@@ -4,6 +4,7 @@ import { blogPosts, getAllPostSlugs } from "../blog";
 import { calculateEndDate, getMonthlyBusinessDays } from "../business-days";
 import { getSupportedCountries } from "../countries";
 import { prepareArticleHtml } from "../article-html";
+import { COUNTRY_GUIDES } from "../country-guides";
 
 /** Result of start + n business days as "YYYY-MM-DD". */
 function add(country: string, start: string, days: number): string {
@@ -59,6 +60,10 @@ describe("figures quoted in blog articles", () => {
 describe("blog content integrity", () => {
   const slugs = new Set(getAllPostSlugs());
   const countrySlugs = new Set(getSupportedCountries().map((c) => c.slug));
+
+  it("country pages only link to existing guides", () => {
+    for (const slug of Object.keys(COUNTRY_GUIDES)) expect(slugs.has(slug), slug).toBe(true);
+  });
 
   it("has unique slugs and valid related posts", () => {
     expect(slugs.size).toBe(blogPosts.length);

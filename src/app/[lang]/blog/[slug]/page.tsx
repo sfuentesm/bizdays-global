@@ -19,6 +19,9 @@ import { AD_SLOTS } from "@/lib/ads";
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, homeCrumb } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 
+/** Unknown slugs are a 404 without rendering (and without loading every article). */
+export const dynamicParams = false;
+
 /* ── Static params ── */
 export async function generateStaticParams() {
   const slugs = getAllPostSlugs();
